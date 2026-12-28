@@ -7,18 +7,18 @@
 <title>Rolling Words — Кубик Слов</title>
 <style>
 :root{--paper:#F4EBDD;--panel:#FFF8EA;--ink:#1E2A22;--green:#2E6B4F;--rust:#B5522F;--brass:#D6A43A;--danger:#8B2E2E;--teal:#3F7C86;--muted:#756e60;--line:#d9cdb8;--shadow:0 12px 30px #35281818}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--font-ui)}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
 button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:750;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.04)}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .app{width:min(1120px,calc(100% - 28px));margin:0 auto;padding:24px 0 48px;position:relative}
-header{display:flex;align-items:center;gap:14px;margin-bottom:20px}.logo{width:58px;height:58px;flex:none}.brand h1{font:700 clamp(27px,5vw,39px)/1.05 Georgia,serif;margin:0}.brand p{margin:4px 0 0;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:800}
+header{display:flex;align-items:center;gap:14px;margin-bottom:20px}.logo{width:58px;height:58px;flex:none}.brand h1{font:700 clamp(27px,5vw,39px)/1.05 var(--font-display);margin:0}.brand p{margin:4px 0 0;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:800}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.select-wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.select-wrap label{font-size:13px;font-weight:800;color:var(--muted)}select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);max-width:100%}
-.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:8px 13px;min-width:82px}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}.stat strong{font:700 21px Georgia,serif}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:8px 13px;min-width:82px}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}.stat strong{font:700 21px var(--font-display)}
 .layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:var(--shadow)}
-.game{text-align:center}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:850;margin:0 0 10px}.dice-stage{display:grid;place-items:center;min-height:220px;padding:12px}.die{width:150px;height:166px;display:grid;place-items:center;position:relative;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:var(--brass);filter:drop-shadow(0 10px 5px #4c351b40);transition:transform .2s}.die:before{content:"";position:absolute;inset:8px;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:#72502a}.die:after{content:"";position:absolute;inset:14px;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:#315c43}.die span{position:relative;z-index:1;color:#fff4d8;font:700 54px Georgia,serif;text-shadow:0 2px 0 #173725}.rolling .die{animation:roll .13s linear infinite alternate}@keyframes roll{from{transform:rotate(-9deg) translateY(-4px)}to{transform:rotate(9deg) translateY(4px)}}
-.roll-btn{background:var(--green);color:#fff8ea;font-size:18px;padding:15px 26px;min-width:min(100%,240px);box-shadow:0 4px 0 #1d4935}.roll-btn:disabled{box-shadow:none}.result{margin:18px auto 0;max-width:560px}.result h2{font:700 25px Georgia,serif;margin:0 0 4px}.result p{margin:4px 0;color:var(--muted)}.word{font:700 clamp(25px,5vw,34px) Georgia,serif;margin:12px 0 18px;overflow-wrap:anywhere}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.answer{background:#f4ead8;border:1px solid var(--line);color:var(--ink);text-align:left;min-height:54px}.answer.correct{background:#dcebdd;border-color:var(--green)}.answer.wrong{background:#f3dfd8;border-color:var(--danger)}.feedback{padding:12px;border-radius:12px;background:#efe5d2;margin:12px 0;text-align:left}.feedback.good{border-left:4px solid var(--green)}.feedback.bad{border-left:4px solid var(--danger)}.next{background:var(--rust);color:white;margin-top:8px}.side h2,.manage h2{font:700 21px Georgia,serif;margin:0 0 14px}.history{list-style:none;padding:0;margin:0}.history li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;font-size:13px}.history li:last-child{border:0}.pill{font-size:11px;font-weight:850;border-radius:20px;padding:3px 7px;background:#e8dfce}.success{color:var(--green)}.failure{color:var(--danger)}.empty{color:var(--muted);font-size:14px}
-details.manage{margin-top:18px}.manage summary{cursor:pointer;font:700 20px Georgia,serif;padding:4px 0 12px}.manage-inner{border-top:1px solid var(--line);padding-top:16px}.manage-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.secondary{background:#e8dfce;color:var(--ink)}.danger-btn{background:#f0dcd5;color:var(--danger)}.upload{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:white}.upload input{position:absolute;width:1px;height:1px;opacity:0}.notice{padding:10px 13px;border-radius:10px;background:#f2e7cb;color:#62491d;margin:12px 0;font-size:13px}.notice.error{background:#f3dfd8;color:var(--danger)}.notice:empty{display:none}.library-list{display:grid;gap:8px}.library-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#f5eddf;border:1px solid var(--line);border-radius:11px}.library-row small{display:block;color:var(--muted)}.library-row button{padding:7px 10px;font-size:12px}
+.game{text-align:center}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:850;margin:0 0 10px}.dice-stage{display:grid;place-items:center;min-height:220px;padding:12px}.die{width:150px;height:166px;display:grid;place-items:center;position:relative;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:var(--brass);filter:drop-shadow(0 10px 5px #4c351b40);transition:transform .2s}.die:before{content:"";position:absolute;inset:8px;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:#72502a}.die:after{content:"";position:absolute;inset:14px;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:#315c43}.die span{position:relative;z-index:1;color:#fff4d8;font:700 54px var(--font-display);text-shadow:0 2px 0 #173725}.rolling .die{animation:roll .13s linear infinite alternate}@keyframes roll{from{transform:rotate(-9deg) translateY(-4px)}to{transform:rotate(9deg) translateY(4px)}}
+.roll-btn{background:var(--green);color:#fff8ea;font-size:18px;padding:15px 26px;min-width:min(100%,240px);box-shadow:0 4px 0 #1d4935}.roll-btn:disabled{box-shadow:none}.result{margin:18px auto 0;max-width:560px}.result h2{font:700 25px var(--font-display);margin:0 0 4px}.result p{margin:4px 0;color:var(--muted)}.word{font:700 clamp(25px,5vw,34px) var(--font-display);margin:12px 0 18px;overflow-wrap:anywhere}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.answer{background:#f4ead8;border:1px solid var(--line);color:var(--ink);text-align:left;min-height:54px}.answer.correct{background:#dcebdd;border-color:var(--green)}.answer.wrong{background:#f3dfd8;border-color:var(--danger)}.feedback{padding:12px;border-radius:12px;background:#efe5d2;margin:12px 0;text-align:left}.feedback.good{border-left:4px solid var(--green)}.feedback.bad{border-left:4px solid var(--danger)}.next{background:var(--rust);color:white;margin-top:8px}.side h2,.manage h2{font:700 21px var(--font-display);margin:0 0 14px}.history{list-style:none;padding:0;margin:0}.history li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;font-size:13px}.history li:last-child{border:0}.pill{font-size:11px;font-weight:850;border-radius:20px;padding:3px 7px;background:#e8dfce}.success{color:var(--green)}.failure{color:var(--danger)}.empty{color:var(--muted);font-size:14px}
+details.manage{margin-top:18px}.manage summary{cursor:pointer;font:700 20px var(--font-display);padding:4px 0 12px}.manage-inner{border-top:1px solid var(--line);padding-top:16px}.manage-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.secondary{background:#e8dfce;color:var(--ink)}.danger-btn{background:#f0dcd5;color:var(--danger)}.upload{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:white}.upload input{position:absolute;width:1px;height:1px;opacity:0}.notice{padding:10px 13px;border-radius:10px;background:#f2e7cb;color:#62491d;margin:12px 0;font-size:13px}.notice.error{background:#f3dfd8;color:var(--danger)}.notice:empty{display:none}.library-list{display:grid;gap:8px}.library-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#f5eddf;border:1px solid var(--line);border-radius:11px}.library-row small{display:block;color:var(--muted)}.library-row button{padding:7px 10px;font-size:12px}
 footer{color:var(--muted);font-size:12px;text-align:center;margin:20px 0 0}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.answers{grid-template-columns:1fr}.dice-stage{min-height:190px}.die{width:130px;height:145px}}
 @media(max-width:390px){.app{width:calc(100% - 20px)}.panel{padding:14px}.stat{min-width:70px}.brand h1{font-size:27px}}
@@ -62,7 +62,7 @@ html,body{background:var(--paper);color:var(--ink);transition:background .22s,co
 .die-art{position:relative;width:150px;height:166px;display:grid;place-items:center;clip-path:polygon(50% 0%,91% 23%,100% 65%,75% 100%,25% 100%,0 65%,9% 23%);background:linear-gradient(135deg,#d9bd7a 0%,#87652f 18%,#3f5c43 40%,#294532 72%,#172b21 100%);box-shadow:inset 0 0 0 2px #e4c985}
 .die-art:before{content:"";position:absolute;inset:5px;clip-path:polygon(50% 0%,91% 23%,100% 65%,75% 100%,25% 100%,0 65%,9% 23%);background:linear-gradient(145deg,#fff8d9 0%,#a7a06f 9%,#526c4b 26%,#284832 60%,#1a3024 100%);z-index:0}
 .die-art:after{content:"";position:absolute;inset:5px;clip-path:polygon(50% 0%,91% 23%,100% 65%,75% 100%,25% 100%,0 65%,9% 23%);background:linear-gradient(120deg,transparent 0 29%,#ffffff22 29.5% 30%,transparent 31% 57%,#0003 57.5% 58%,transparent 59%),linear-gradient(30deg,transparent 0 48%,#ffffff14 48.5% 49%,transparent 50%);z-index:1}
-.die-art span{position:relative;z-index:2;margin-top:27px;color:#f3d28a;font:700 45px Georgia,serif;letter-spacing:-2px;text-shadow:0 2px 0 #533d22,0 4px 8px #000b}
+.die-art span{position:relative;z-index:2;margin-top:27px;color:#f3d28a;font:700 45px var(--font-display);letter-spacing:-2px;text-shadow:0 2px 0 #533d22,0 4px 8px #000b}
 .rolling .die{animation:physicalThrow 2.55s cubic-bezier(.16,.76,.22,1) both}
 .rolling .die-shadow{animation:shadowThrow 2.55s ease-out both}
 @keyframes physicalThrow{
@@ -97,11 +97,69 @@ html,body{background:var(--paper);color:var(--ink);transition:background .22s,co
 .die{width:150px;height:166px;display:grid;place-items:center;position:relative;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:var(--brass);filter:drop-shadow(0 10px 5px #4c351b40);transition:transform .2s;transform:none;transform-style:flat;will-change:auto}
 .die:before{content:"";position:absolute;inset:8px;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:#72502a;left:auto;bottom:auto;width:auto;height:auto;border-radius:0;transform:none;filter:none;opacity:1}
 .die:after{display:block;content:"";position:absolute;inset:14px;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:#315c43}
-.die span{position:relative;z-index:1;color:#fff4d8;font:700 54px Georgia,serif;text-shadow:0 2px 0 #173725}
+.die span{position:relative;z-index:1;color:#fff4d8;font:700 54px var(--font-display);text-shadow:0 2px 0 #173725}
 .rolling .die{animation:roll .13s linear infinite alternate}
 @keyframes roll{from{transform:rotate(-9deg) translateY(-4px)}to{transform:rotate(9deg) translateY(4px)}}
 @media(max-width:760px){.dice-stage{min-height:220px;padding:12px}.die{width:150px;height:166px}}
 
+
+
+/* RPG progression styles */
+
+/* RPG progression */
+.progress-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.progress-level{font:700 22px var(--font-display)}.progress-title{color:var(--muted);font-size:13px;font-weight:750}
+.progress-track{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:11px 0 6px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--brass));border-radius:99px;transition:width .25s}
+.progress-foot{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rpg-row{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+.rpg-chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;flex:1;min-width:125px}
+.rpg-chip small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}.rpg-chip strong{font:700 18px var(--font-display)}
+.inspiration-slots{display:flex;gap:5px;margin-top:5px}.inspiration-slot{width:15px;height:15px;border-radius:50%;border:1px solid var(--brass);background:var(--soft)}.inspiration-slot.filled{background:var(--brass);box-shadow:inset 0 0 0 2px var(--panel)}
+.rpg-sections{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.rpg-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.rpg-section summary{cursor:pointer;font-weight:800;font-family:var(--font-display);font-size:17px}
+.quest-row,.achievement-row{padding:10px 0;border-bottom:1px solid var(--line)}.quest-row:last-child,.achievement-row:last-child{border-bottom:0}
+.quest-top,.achievement-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.quest-name,.achievement-name{font-weight:750;font-size:13px}.quest-meta,.achievement-meta{font-size:11px;color:var(--muted)}
+.quest-track{height:6px;border-radius:20px;background:var(--soft);overflow:hidden;margin-top:7px}.quest-track span{display:block;height:100%;background:var(--green);border-radius:20px}
+.quest-done{color:var(--green);font-weight:800}.achievement-locked{opacity:.68}
+.toast-stack{position:fixed;z-index:1000;right:18px;top:18px;display:grid;gap:8px;width:min(340px,calc(100vw - 36px));pointer-events:none}
+.rpg-toast{background:var(--ink);color:var(--paper);padding:12px 15px;border-radius:12px;box-shadow:0 8px 28px #0004;font-weight:750;font-size:14px;animation:toastIn .22s ease-out}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.action-row button{font-size:13px;padding:9px 12px}
+.hint-hidden{display:none!important}
+@media(max-width:600px){.rpg-sections{grid-template-columns:1fr}.progress-card{padding:13px}.progress-level{font-size:20px}.toast-stack{right:10px;top:10px;width:calc(100vw - 20px)}}
+
+
+/* Shared visual system: consistent typography, controls and small-screen alignment. */
+:root{
+  --font-ui:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-display:Georgia,"Times New Roman",serif;
+}
+body{
+  font-family:var(--font-ui);
+  font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button,input,select{font-family:var(--font-ui);line-height:1.4}
+button{min-height:44px}
+.theme-btn{min-height:40px}
+.upload{font-family:var(--font-ui);font-size:16px;line-height:1.4}
+.brand h1,.stat strong,.result h2,.word,.side h2,.manage h2,.manage summary,
+.progress-level,.rpg-chip strong,.rpg-section summary,.die span{
+  font-family:var(--font-display);
+}
+.history li > *{min-width:0;overflow-wrap:anywhere}
+.library-row{min-width:0;flex-wrap:wrap}
+.library-row > *{min-width:0}
+.result,.progress-card,.rpg-section{min-width:0}
+@media(max-width:430px){
+  .brand h1{line-height:1.08}
+  .panel{border-radius:16px}
+  .history li{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}
+}
 </style>
 </head>
 <body>
@@ -139,32 +197,7 @@ html,body{background:var(--paper);color:var(--ink);transition:background .22s,co
 </details>
 <footer>Rolling Words · Бросай кубик. Открывай новые слова.</footer>
 </div>
-<style>
-/* RPG progression */
-.progress-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
-.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.progress-level{font:700 22px Georgia,serif}.progress-title{color:var(--muted);font-size:13px;font-weight:750}
-.progress-track{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:11px 0 6px}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--brass));border-radius:99px;transition:width .25s}
-.progress-foot{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.rpg-row{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
-.rpg-chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;flex:1;min-width:125px}
-.rpg-chip small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}.rpg-chip strong{font:700 18px Georgia,serif}
-.inspiration-slots{display:flex;gap:5px;margin-top:5px}.inspiration-slot{width:15px;height:15px;border-radius:50%;border:1px solid var(--brass);background:var(--soft)}.inspiration-slot.filled{background:var(--brass);box-shadow:inset 0 0 0 2px var(--panel)}
-.rpg-sections{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
-.rpg-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
-.rpg-section summary{cursor:pointer;font-weight:800;font-family:Georgia,serif;font-size:17px}
-.quest-row,.achievement-row{padding:10px 0;border-bottom:1px solid var(--line)}.quest-row:last-child,.achievement-row:last-child{border-bottom:0}
-.quest-top,.achievement-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.quest-name,.achievement-name{font-weight:750;font-size:13px}.quest-meta,.achievement-meta{font-size:11px;color:var(--muted)}
-.quest-track{height:6px;border-radius:20px;background:var(--soft);overflow:hidden;margin-top:7px}.quest-track span{display:block;height:100%;background:var(--green);border-radius:20px}
-.quest-done{color:var(--green);font-weight:800}.achievement-locked{opacity:.68}
-.toast-stack{position:fixed;z-index:1000;right:18px;top:18px;display:grid;gap:8px;width:min(340px,calc(100vw - 36px));pointer-events:none}
-.rpg-toast{background:var(--ink);color:var(--paper);padding:12px 15px;border-radius:12px;box-shadow:0 8px 28px #0004;font-weight:750;font-size:14px;animation:toastIn .22s ease-out}
-@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-.action-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.action-row button{font-size:13px;padding:9px 12px}
-.hint-hidden{display:none!important}
-@media(max-width:600px){.rpg-sections{grid-template-columns:1fr}.progress-card{padding:13px}.progress-level{font-size:20px}.toast-stack{right:10px;top:10px;width:calc(100vw - 20px)}}
-</style>
+
 <script>
 "use strict";
 const PREFIX="rolling-words:", BUILTIN_ID="builtin-en-ru", LEVELS=["A1","A2","B1","B2","C1"];
