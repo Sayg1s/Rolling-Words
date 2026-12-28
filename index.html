@@ -56,27 +56,42 @@ html,body{background:var(--paper);color:var(--ink);transition:background .22s,co
 .die{width:190px;height:190px;display:grid;place-items:center;position:relative;clip-path:none;background:transparent;filter:none;perspective:1050px}
 .die:before{content:"";position:absolute;z-index:0;left:50%;bottom:16px;width:118px;height:27px;border-radius:50%;transform:translateX(-50%) rotateX(68deg);background:radial-gradient(ellipse,#0009 0%,#0005 42%,transparent 73%);filter:blur(6px);opacity:.62}
 .die:after{display:none}
-.dice-stage{perspective:1000px;perspective-origin:50% 50%;overflow:visible;min-height:270px;display:grid;place-items:center}
-.die{display:block;width:250px;height:250px;max-width:100%;background:transparent;--poster-color:transparent;--progress-bar-color:var(--brass);--progress-mask:transparent;filter:drop-shadow(0 18px 13px #0006);outline:none}
-.rolling .die{animation:physicalDieBody 2.55s cubic-bezier(.2,.72,.2,1) both}
-@keyframes physicalDieBody{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  7%{transform:translate3d(0,8px,0) scale(.94)}
-  17%{transform:translate3d(-24px,-38px,0) scale(1.05)}
-  31%{transform:translate3d(22px,-28px,0) scale(1.08)}
-  44%{transform:translate3d(14px,-2px,0) scale(.97)}
-  50%{transform:translate3d(11px,-16px,0) scale(1.02)}
-  59%{transform:translate3d(4px,0,0) scale(.985)}
-  70%{transform:translate3d(-9px,-14px,0) scale(1.02)}
-  80%{transform:translate3d(-4px,0,0) scale(.99)}
-  89%{transform:translate3d(1px,-5px,0) scale(1.005)}
-  100%{transform:translate3d(0,0,0) scale(1)}
+.dice-stage{position:relative;display:grid;place-items:center;min-height:270px;perspective:900px;perspective-origin:50% 65%;overflow:visible}
+.die-shadow{position:absolute;left:50%;bottom:22px;width:144px;height:31px;border-radius:50%;transform:translateX(-50%) rotateX(68deg);background:radial-gradient(ellipse,#000a 0%,#0007 38%,#0000 74%);filter:blur(7px);opacity:.7;will-change:transform,opacity}
+.die{position:relative;width:170px;height:190px;display:grid;place-items:center;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 13px 8px #0007)}
+.die-art{position:relative;width:150px;height:166px;display:grid;place-items:center;clip-path:polygon(50% 0%,91% 23%,100% 65%,75% 100%,25% 100%,0 65%,9% 23%);background:linear-gradient(135deg,#d9bd7a 0%,#87652f 18%,#3f5c43 40%,#294532 72%,#172b21 100%);box-shadow:inset 0 0 0 2px #e4c985}
+.die-art:before{content:"";position:absolute;inset:5px;clip-path:polygon(50% 0%,91% 23%,100% 65%,75% 100%,25% 100%,0 65%,9% 23%);background:linear-gradient(145deg,#fff8d9 0%,#a7a06f 9%,#526c4b 26%,#284832 60%,#1a3024 100%);z-index:0}
+.die-art:after{content:"";position:absolute;inset:5px;clip-path:polygon(50% 0%,91% 23%,100% 65%,75% 100%,25% 100%,0 65%,9% 23%);background:linear-gradient(120deg,transparent 0 29%,#ffffff22 29.5% 30%,transparent 31% 57%,#0003 57.5% 58%,transparent 59%),linear-gradient(30deg,transparent 0 48%,#ffffff14 48.5% 49%,transparent 50%);z-index:1}
+.die-art span{position:relative;z-index:2;margin-top:27px;color:#f3d28a;font:700 45px Georgia,serif;letter-spacing:-2px;text-shadow:0 2px 0 #533d22,0 4px 8px #000b}
+.rolling .die{animation:physicalThrow 2.55s cubic-bezier(.16,.76,.22,1) both}
+.rolling .die-shadow{animation:shadowThrow 2.55s ease-out both}
+@keyframes physicalThrow{
+  0%{transform:translate3d(0,0,0) rotateZ(0deg) rotateX(0deg) scale(1)}
+  5%{transform:translate3d(0,8px,0) rotateZ(-5deg) rotateX(5deg) scale(.93)}
+  13%{transform:translate3d(-34px,-54px,0) rotateZ(-72deg) rotateX(24deg) scale(1.08)}
+  23%{transform:translate3d(23px,-64px,0) rotateZ(-165deg) rotateX(-15deg) scale(1.12)}
+  34%{transform:translate3d(42px,-27px,0) rotateZ(-252deg) rotateX(18deg) scale(1.02)}
+  42%{transform:translate3d(30px,1px,0) rotateZ(-302deg) rotateX(0deg) scale(.94)}
+  49%{transform:translate3d(17px,-24px,0) rotateZ(-346deg) rotateX(-10deg) scale(1.02)}
+  57%{transform:translate3d(4px,0,0) rotateZ(-390deg) rotateX(4deg) scale(.97)}
+  68%{transform:translate3d(-13px,-18px,0) rotateZ(-435deg) rotateX(-5deg) scale(1.01)}
+  77%{transform:translate3d(-5px,0,0) rotateZ(-455deg) rotateX(2deg) scale(.98)}
+  86%{transform:translate3d(2px,-7px,0) rotateZ(-466deg) rotateX(-1deg) scale(1.005)}
+  94%{transform:translate3d(0,1px,0) rotateZ(-472deg) scale(.995)}
+  100%{transform:translate3d(0,0,0) rotateZ(-468deg) scale(1)}
 }
-@media(max-width:760px){.dice-stage{min-height:245px}.die{width:230px;height:230px}}
-@media(max-width:430px){.dice-stage{min-height:225px}.die{width:215px;height:215px}}
+@keyframes shadowThrow{
+  0%,5%{transform:translateX(-50%) rotateX(68deg) scale(1);opacity:.72}
+  13%,23%{transform:translateX(-50%) rotateX(68deg) scale(.54);opacity:.28}
+  34%{transform:translateX(-50%) rotateX(68deg) scale(.8);opacity:.48}
+  42%,49%{transform:translateX(-50%) rotateX(68deg) scale(1.16);opacity:.82}
+  57%,68%{transform:translateX(-50%) rotateX(68deg) scale(.9);opacity:.55}
+  77%,100%{transform:translateX(-50%) rotateX(68deg) scale(1);opacity:.72}
+}
+@media(max-width:760px){.dice-stage{min-height:245px}.die{transform:scale(.92)}}
+@media(max-width:430px){.dice-stage{min-height:225px}.die{transform:scale(.86)}}
 
 </style>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="app">
@@ -92,7 +107,7 @@ html,body{background:var(--paper);color:var(--ink);transition:background .22s,co
 <div class="layout">
 <main class="panel game" id="gamePanel">
 <p class="eyebrow">Проверь удачу и знания</p>
-<div class="dice-stage"><model-viewer id="dieModel" class="die" src="https://cdn.mint.gg/owned-artifacts/5520d0e16a3408b8c3b88b1d3d42c5dc8edb1e5f61ff498cc0db92c5fa860973" alt="Реалистичный объёмный двадцатигранный кубик" camera-orbit="35deg 70deg 3.8m" field-of-view="32deg" camera-target="0m 0m 0m" environment-image="neutral" exposure="1.2" shadow-intensity="1.5" shadow-softness="0.9" interaction-prompt="none" disable-zoom disable-pan></model-viewer></div>
+<div class="dice-stage"><div class="die-shadow" aria-hidden="true"></div><div class="die" id="die" role="img" aria-label="Двадцатигранный кубик"><div class="die-art"><span id="dieValue">20</span></div></div></div>
 <button class="roll-btn" id="rollBtn">Бросить d20</button>
 <div class="result" id="result" aria-live="polite"><h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p></div>
 </main>
@@ -125,21 +140,7 @@ const builtinWords=[
 ].map(([word,translation,level])=>({word:word.trim(),translation,level}));
 const builtin={id:BUILTIN_ID,name:"English → Русский",from:"en",to:"ru",words:builtinWords};
 const $=id=>document.getElementById(id);
-function animateD20Roll(){
- const model=$("dieModel");if(!model)return;
- const duration=2550,start=performance.now();
- const endPitch=720+randomInt(3)*120+24,endYaw=720+randomInt(3)*120+32,endRoll=(randomInt(5)-2)*7;
- const stops=[[0,-18,-28,0],[.12,95,115,-18],[.28,250,290,24],[.43,385,440,9],[.51,440,520,4],[.62,540,650,-4],[.72,640,760,2],[.82,700,820,0],[1,endPitch,endYaw,endRoll]];
- const frame=now=>{
-  const t=Math.min(1,(now-start)/duration);let i=1;while(i<stops.length-1&&t>stops[i][0])i++;
-  const a=stops[i-1],b=stops[i],p=(t-a[0])/(b[0]-a[0]),ease=p*p*(3-2*p);
-  const x=a[1]+(b[1]-a[1])*ease,y=a[2]+(b[2]-a[2])*ease,z=a[3]+(b[3]-a[3])*ease;
-  model.orientation=x.toFixed(2)+"deg "+y.toFixed(2)+"deg "+z.toFixed(2)+"deg";
-  if(t<1)requestAnimationFrame(frame);
- };
- requestAnimationFrame(frame);
-}
-function resetD20(){const model=$("dieModel");if(model)model.orientation="-18deg -28deg 0deg";}
+function setDieNumber(value){const el=$("dieValue");if(el)el.textContent=String(value)}
 
 let storageOK=true, state={xp:0,streak:0,history:[],learned:[],active:BUILTIN_ID}, libraries={[BUILTIN_ID]:builtin};
 let theme="dark";
@@ -173,11 +174,11 @@ let round=null,answered=false;
 function setResult(html){$("result").innerHTML=html}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function roll(){
- if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;$("gamePanel").classList.remove("rolling");void $("dieModel").offsetWidth;$("gamePanel").classList.add("rolling");animateD20Roll();const duration=2550,start=Date.now();
- const tick=()=>{if(Date.now()-start<duration){setTimeout(tick,85)}else{finishRoll()}};tick();
+ if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;setDieNumber(randomInt(20)+1);$("gamePanel").classList.remove("rolling");void $("die").offsetWidth;$("gamePanel").classList.add("rolling");const duration=2550,start=Date.now();
+ const tick=()=>{if(Date.now()-start<duration){setDieNumber(randomInt(20)+1);setTimeout(tick,95)}else{finishRoll()}};tick();
 }
 function finishRoll(){
- $("gamePanel").classList.remove("rolling");const n=randomInt(20)+1,level=levelFor(n),lib=currentLib(),picked=pickWord(lib,level);
+ $("gamePanel").classList.remove("rolling");const n=randomInt(20)+1;setDieNumber(n);const level=levelFor(n),lib=currentLib(),picked=pickWord(lib,level);
  if(!picked){setResult('<h2>Библиотека пуста</h2><p>Добавьте хотя бы одно слово, чтобы начать игру.</p>');$("rollBtn").disabled=false;return}
  const sides=wordSides(picked.word);const others=shuffle(lib.words.filter(w=>w!==picked.word&&wordSides(w).answer!==sides.answer)).slice(0,3).map(w=>wordSides(w).answer);const options=shuffle([sides.answer,...others]);
  round={roll:n,level,actual:picked.actual,adjusted:picked.adjusted,word:picked.word,question:sides.question,answer:sides.answer,options};answered=false;
@@ -192,7 +193,7 @@ function answer(choice,button){
  state.history.unshift({roll:round.roll,level:round.actual,word:round.question,correct});state.history=state.history.slice(0,10);save();
  document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===round.answer)b.classList.add("correct")});if(!correct)button.classList.add("wrong");
  $("feedback").innerHTML=`<div class="feedback ${correct?"good":"bad"}"><strong>${correct?"Верно!":"Неверно."}</strong> Правильный ответ: <b>${escapeHTML(round.answer)}</b><br>${correct?"+"+xp+" XP. ":"XP не отнимается. "}${round.roll===1?"Критический провал — попробуйте ещё раз.":round.roll===20?"Натуральная 20! Отличный бросок.":"Подсказка: прочитайте слово вслух и попробуйте связать его с короткой фразой."}</div><button class="next" id="nextBtn">Следующий бросок</button>`;
- $("nextBtn").onclick=()=>{round=null;setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false;resetD20();};renderSelectors();
+ $("nextBtn").onclick=()=>{round=null;setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false;setDieNumber(20);};renderSelectors();
 }
 function parseCSV(text){const first=text.split(/\r?\n/).find(x=>x.trim());if(!first)throw Error("CSV-файл пуст.");const delimiter=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";
  const rows=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=!quoted;else if(c===delimiter&&!quoted){row.push(cell.trim());cell=""}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell.trim());if(row.some(Boolean))rows.push(row);row=[];cell=""}else cell+=c}row.push(cell.trim());if(row.some(Boolean))rows.push(row);
