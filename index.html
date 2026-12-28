@@ -347,7 +347,7 @@ if(correct){
 state.combo++;state.streak=Math.max(1,state.streak);state.bestStreak=Math.max(state.bestStreak,state.streak);state.totalCorrect++;state.daily.correct++;if(round.actual==="B2"||round.actual==="C1")state.daily.advanced++;if(round.actual==="C1"){state.c1Correct++;gainInspiration(1);if(state.c1Correct>=5)unlock("c1-slayer")}
 if(state.active!==BUILTIN_ID){state.otherLangCorrect++;if(state.otherLangCorrect>=10)unlock("other-lang-10")}
 if(!state.learned.includes(round.word.word))state.learned.push(round.word.word);
-const base=round.roll===20?2:round.actual==="C1"?3:1,mult=state.combo>=15?2.5:state.combo>=10?2:state.combo>=5?1.5:1;earned=Math.ceil(base*mult);const beforeXPLevel=levelInfo(state.xp).level;state.xp+=earned;checkLevelUps(beforeXPLevel);
+const base=round.roll===20?2:round.actual==="C1"?3:1,mult=state.combo>=15?2.5:state.combo>=10?2:state.combo>=5?1.5:1;earned=Math.ceil(base*mult);const beforeXPLevel=levelInfo(state.xp).level;state.xp+=earned;toast("+"+earned+" XP");checkLevelUps(beforeXPLevel);
 state.daily.comboBest=Math.max(state.daily.comboBest,state.combo);state.daily.perfectRun++;state.daily.perfectBest=Math.max(state.daily.perfectBest,state.daily.perfectRun);
 if(state.combo===5){gainInspiration(1);unlock("combo-5")}if(state.combo===10){unlock("combo-10");unlock("perfect-session")}
 if(state.totalCorrect>=100)unlock("correct-100");
@@ -359,7 +359,7 @@ if(correct&&!state.learned.includes(round.word.word))state.learned.push(round.wo
 state.history.unshift({roll:round.roll,level:round.actual,word:round.question,correct});state.history=state.history.slice(0,10);
 save();renderSelectors();renderRPG();
 document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===round.answer)b.classList.add("correct")});if(!correct)button.classList.add("wrong");
-const feedback=$("feedback");feedback.innerHTML='<div class="feedback '+(correct?"good":"bad")+'"><strong>'+(correct?"Верно!":"Неверно.")+'</strong> Правильный ответ: <b>'+escapeHTML(round.answer)+'</b><br>'+(correct?"+"+earned+" XP · комбо "+state.combo:"−1 XP · Комбо сброшено")+'</div><button class="next" id="nextBtn">Следующий бросок</button>';
+const feedback=$("feedback");feedback.innerHTML='<div class="feedback '+(correct?"good":"bad")+'"><strong>'+(correct?"Верно!":"Неверно.")+'</strong> Правильный ответ: <b>'+escapeHTML(round.answer)+'</b><br>'+(correct?"+"+earned+" XP · комбо "+state.combo:(state.xp===0?"XP: 0 · Комбо сброшено":"−1 XP · Комбо сброшено"))+'</div><button class="next" id="nextBtn">Следующий бросок</button>';
 $("nextBtn").onclick=()=>{round=null;setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false;setDieNumber(20)};
 }
 function renderSelectorsRPG(){originalRender();renderRPG()}
