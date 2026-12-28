@@ -139,6 +139,32 @@ html,body{background:var(--paper);color:var(--ink);transition:background .22s,co
 </details>
 <footer>Rolling Words · Бросай кубик. Открывай новые слова.</footer>
 </div>
+<style>
+/* RPG progression */
+.progress-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.progress-level{font:700 22px Georgia,serif}.progress-title{color:var(--muted);font-size:13px;font-weight:750}
+.progress-track{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:11px 0 6px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--brass));border-radius:99px;transition:width .25s}
+.progress-foot{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rpg-row{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+.rpg-chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;flex:1;min-width:125px}
+.rpg-chip small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}.rpg-chip strong{font:700 18px Georgia,serif}
+.inspiration-slots{display:flex;gap:5px;margin-top:5px}.inspiration-slot{width:15px;height:15px;border-radius:50%;border:1px solid var(--brass);background:var(--soft)}.inspiration-slot.filled{background:var(--brass);box-shadow:inset 0 0 0 2px var(--panel)}
+.rpg-sections{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.rpg-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.rpg-section summary{cursor:pointer;font-weight:800;font-family:Georgia,serif;font-size:17px}
+.quest-row,.achievement-row{padding:10px 0;border-bottom:1px solid var(--line)}.quest-row:last-child,.achievement-row:last-child{border-bottom:0}
+.quest-top,.achievement-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.quest-name,.achievement-name{font-weight:750;font-size:13px}.quest-meta,.achievement-meta{font-size:11px;color:var(--muted)}
+.quest-track{height:6px;border-radius:20px;background:var(--soft);overflow:hidden;margin-top:7px}.quest-track span{display:block;height:100%;background:var(--green);border-radius:20px}
+.quest-done{color:var(--green);font-weight:800}.achievement-locked{opacity:.68}
+.toast-stack{position:fixed;z-index:1000;right:18px;top:18px;display:grid;gap:8px;width:min(340px,calc(100vw - 36px));pointer-events:none}
+.rpg-toast{background:var(--ink);color:var(--paper);padding:12px 15px;border-radius:12px;box-shadow:0 8px 28px #0004;font-weight:750;font-size:14px;animation:toastIn .22s ease-out}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.action-row button{font-size:13px;padding:9px 12px}
+.hint-hidden{display:none!important}
+@media(max-width:600px){.rpg-sections{grid-template-columns:1fr}.progress-card{padding:13px}.progress-level{font-size:20px}.toast-stack{right:10px;top:10px;width:calc(100vw - 20px)}}
+</style>
 <script>
 "use strict";
 const PREFIX="rolling-words:", BUILTIN_ID="builtin-en-ru", LEVELS=["A1","A2","B1","B2","C1"];
@@ -225,32 +251,7 @@ $("rollBtn").onclick=roll;
 $("themeBtn").onclick=()=>applyTheme(theme==="dark"?"light":"dark");
 load();applyTheme(safeGet("theme")||"dark",false);renderSelectors();$("rollBtn").disabled=false;
 
-<style>
-/* RPG progression */
-.progress-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
-.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.progress-level{font:700 22px Georgia,serif}.progress-title{color:var(--muted);font-size:13px;font-weight:750}
-.progress-track{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:11px 0 6px}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--brass));border-radius:99px;transition:width .25s}
-.progress-foot{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.rpg-row{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
-.rpg-chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;flex:1;min-width:125px}
-.rpg-chip small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}.rpg-chip strong{font:700 18px Georgia,serif}
-.inspiration-slots{display:flex;gap:5px;margin-top:5px}.inspiration-slot{width:15px;height:15px;border-radius:50%;border:1px solid var(--brass);background:var(--soft)}.inspiration-slot.filled{background:var(--brass);box-shadow:inset 0 0 0 2px var(--panel)}
-.rpg-sections{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
-.rpg-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
-.rpg-section summary{cursor:pointer;font-weight:800;font-family:Georgia,serif;font-size:17px}
-.quest-row,.achievement-row{padding:10px 0;border-bottom:1px solid var(--line)}.quest-row:last-child,.achievement-row:last-child{border-bottom:0}
-.quest-top,.achievement-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.quest-name,.achievement-name{font-weight:750;font-size:13px}.quest-meta,.achievement-meta{font-size:11px;color:var(--muted)}
-.quest-track{height:6px;border-radius:20px;background:var(--soft);overflow:hidden;margin-top:7px}.quest-track span{display:block;height:100%;background:var(--green);border-radius:20px}
-.quest-done{color:var(--green);font-weight:800}.achievement-locked{opacity:.68}
-.toast-stack{position:fixed;z-index:1000;right:18px;top:18px;display:grid;gap:8px;width:min(340px,calc(100vw - 36px));pointer-events:none}
-.rpg-toast{background:var(--ink);color:var(--paper);padding:12px 15px;border-radius:12px;box-shadow:0 8px 28px #0004;font-weight:750;font-size:14px;animation:toastIn .22s ease-out}
-@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-.action-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.action-row button{font-size:13px;padding:9px 12px}
-.hint-hidden{display:none!important}
-@media(max-width:600px){.rpg-sections{grid-template-columns:1fr}.progress-card{padding:13px}.progress-level{font-size:20px}.toast-stack{right:10px;top:10px;width:calc(100vw - 20px)}}
-</style>
+
 
 /* ===== RPG progression extension (backward-compatible) ===== */
 (function(){
