@@ -224,5 +224,157 @@ $("librarySelect").onchange=()=>{state.active=$("librarySelect").value;round=nul
 $("rollBtn").onclick=roll;
 $("themeBtn").onclick=()=>applyTheme(theme==="dark"?"light":"dark");
 load();applyTheme(safeGet("theme")||"dark",false);renderSelectors();$("rollBtn").disabled=false;
+
+<style>
+/* RPG progression */
+.progress-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.progress-level{font:700 22px Georgia,serif}.progress-title{color:var(--muted);font-size:13px;font-weight:750}
+.progress-track{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:11px 0 6px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--brass));border-radius:99px;transition:width .25s}
+.progress-foot{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rpg-row{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+.rpg-chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;flex:1;min-width:125px}
+.rpg-chip small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}.rpg-chip strong{font:700 18px Georgia,serif}
+.inspiration-slots{display:flex;gap:5px;margin-top:5px}.inspiration-slot{width:15px;height:15px;border-radius:50%;border:1px solid var(--brass);background:var(--soft)}.inspiration-slot.filled{background:var(--brass);box-shadow:inset 0 0 0 2px var(--panel)}
+.rpg-sections{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.rpg-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.rpg-section summary{cursor:pointer;font-weight:800;font-family:Georgia,serif;font-size:17px}
+.quest-row,.achievement-row{padding:10px 0;border-bottom:1px solid var(--line)}.quest-row:last-child,.achievement-row:last-child{border-bottom:0}
+.quest-top,.achievement-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.quest-name,.achievement-name{font-weight:750;font-size:13px}.quest-meta,.achievement-meta{font-size:11px;color:var(--muted)}
+.quest-track{height:6px;border-radius:20px;background:var(--soft);overflow:hidden;margin-top:7px}.quest-track span{display:block;height:100%;background:var(--green);border-radius:20px}
+.quest-done{color:var(--green);font-weight:800}.achievement-locked{opacity:.68}
+.toast-stack{position:fixed;z-index:1000;right:18px;top:18px;display:grid;gap:8px;width:min(340px,calc(100vw - 36px));pointer-events:none}
+.rpg-toast{background:var(--ink);color:var(--paper);padding:12px 15px;border-radius:12px;box-shadow:0 8px 28px #0004;font-weight:750;font-size:14px;animation:toastIn .22s ease-out}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.action-row button{font-size:13px;padding:9px 12px}
+.hint-hidden{display:none!important}
+@media(max-width:600px){.rpg-sections{grid-template-columns:1fr}.progress-card{padding:13px}.progress-level{font-size:20px}.toast-stack{right:10px;top:10px;width:calc(100vw - 20px)}}
+</style>
+
+/* ===== RPG progression extension (backward-compatible) ===== */
+(function(){
+const TITLES=["Прохожий","Читатель вывесок","Искатель слов","Книгочей","Знаток трактирных баек","Хранитель лексикона","Магистр слов","Легенда таверны","Живой словарь"];
+const ACHIEVEMENTS=[
+["first-roll","Первый бросок","Сделать первый бросок",5],["first-nat20","Судьба благоволит","Выбросить натуральную 20",10],["first-crit-fail","Неудачный день","Выбросить натуральную 1",5],
+["combo-5","Разогрев","Сделать 5 верных ответов подряд",15],["combo-10","Безупречная серия","Сделать 10 верных ответов подряд",30],
+["streak-3","Постоянство","Заниматься 3 дня подряд",20],["streak-7","Привычка мастера","Заниматься 7 дней подряд",50],["streak-30","Легендарная дисциплина","Заниматься 30 дней подряд",150],
+["c1-slayer","Покоритель C1","Дать 5 верных ответов на C1",25],["polyglot","Полиглот","Загрузить пользовательскую библиотеку",10],
+["other-lang-10","Новый горизонт","Дать 10 верных ответов в пользовательской библиотеке",20],["daily-3","День героя","Выполнить все 3 ежедневных квеста",15],
+["rolls-100","Кости брошены","Сделать 100 бросков",40],["correct-100","Знаток","Дать 100 верных ответов",40],
+["inspiration-spend","Вдохновение в деле","Потратить вдохновение впервые",5],["level-5","Опытный искатель","Достичь 5 уровня",30],
+["level-8","Магистр таверны","Достичь 8 уровня",60],["return-after-break","С возвращением","Вернуться после перерыва в 3 дня или больше",15],
+["perfect-session","Идеальный забег","Сделать 10 верных подряд без ошибок",20]
+];
+const QUEST_POOL=[
+{id:"rolls10",name:"Размяться",desc:"Сделать 10 бросков",metric:"rolls",target:10},
+{id:"correct7",name:"Слово за словом",desc:"Дать 7 верных ответов",metric:"correct",target:7},
+{id:"advanced3",name:"Сложная лексика",desc:"3 верных ответа на B2 или C1",metric:"advanced",target:3},
+{id:"combo5",name:"Поймать ритм",desc:"Достичь комбо 5",metric:"comboBest",target:5},
+{id:"roll15",name:"Удача на твоей стороне",desc:"Выбросить 15+ дважды",metric:"highRolls",target:2},
+{id:"perfect5",name:"Без ошибок",desc:"5 верных подряд без ошибки",metric:"perfectBest",target:5}
+];
+const originalRender=renderSelectors, originalNormalize=normalizeLibrary;
+const pad=n=>String(n).padStart(2,"0");
+function localDate(d=new Date()){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function dayDiff(a,b){if(!a||!b)return 999;const [ay,am,ad]=a.split("-").map(Number),[by,bm,bd]=b.split("-").map(Number);return Math.round((Date.UTC(by,bm-1,bd)-Date.UTC(ay,am-1,ad))/86400000)}
+function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function levelInfo(xp){let level=1;while(level<100&&xp>=25*(level+1)*level)level++;const start=25*level*(level-1),next=25*(level+1)*level;return{level,title:TITLES[Math.min(level-1,TITLES.length-1)],start,next,remaining:Math.max(0,next-xp),pct:Math.max(0,Math.min(100,(xp-start)/(next-start)*100))}}
+function toast(msg){const stack=$("toastStack");if(!stack)return;const el=document.createElement("div");el.className="rpg-toast";el.textContent=msg;stack.append(el);setTimeout(()=>{el.style.opacity="0";el.style.transform="translateY(-6px)";setTimeout(()=>el.remove(),220)},2800)}
+function ensureState(){
+state.xp=Math.max(0,Number(state.xp)||0);state.streak=Math.max(0,Number(state.streak)||0);
+state.inspiration=Math.max(0,Math.min(5,Number(state.inspiration)||0));state.bestStreak=Math.max(Number(state.bestStreak)||0,state.streak);
+state.achievements=state.achievements&&typeof state.achievements==="object"?state.achievements:{};
+state.combo=0;state.totalRolls=Math.max(0,Number(state.totalRolls)||0);state.totalCorrect=Math.max(0,Number(state.totalCorrect)||0);state.c1Correct=Math.max(0,Number(state.c1Correct)||0);state.otherLangCorrect=Math.max(0,Number(state.otherLangCorrect)||0);
+state.lastActiveDate=state.lastActiveDate||"";state.daily=state.daily&&typeof state.daily==="object"?state.daily:{};
+const today=localDate();
+if(state.daily.date!==today)state.daily={date:today,rolls:0,correct:0,advanced:0,comboBest:0,highRolls:0,perfectBest:0,perfectRun:0,quests:[]};
+if(!Array.isArray(state.daily.quests)||state.daily.quests.length!==3){
+const pool=[...QUEST_POOL];let seed=hash(today);for(let i=pool.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
+state.daily.quests=pool.slice(0,3).map((q,i)=>({...q,reward:15+((hash(today+q.id+i))%11),claimed:false}));
+}
+}
+function saveRPG(){save();renderRPG()}
+function addXP(amount,label=""){const before=levelInfo(state.xp).level;state.xp=Math.max(0,state.xp+amount);const actual=state.xp-(state._xpBefore??(state.xp-amount));if(amount>0)toast("+"+amount+" XP"+(label?" · "+label:""));else if(amount<0)toast("−"+Math.abs(amount)+" XP · Ошибка");const after=levelInfo(state.xp).level;if(after>before){for(let l=before+1;l<=after;l++){toast("Новый уровень: "+l+" · "+TITLES[Math.min(l-1,8)]);if(l===5)unlock("level-5");if(l===8)unlock("level-8")}}return actual}
+function unlock(id){if(state.achievements[id])return false;const a=ACHIEVEMENTS.find(x=>x[0]===id);if(!a)return false;state.achievements[id]=localDate();state.xp+=a[3];toast("Ачивка: "+a[1]+" · +"+a[3]+" XP");return true}
+function gainInspiration(n=1){state.inspiration=Math.min(5,state.inspiration+n)}
+function questProgress(q){return Math.min(q.target,Number(state.daily[q.metric])||0)}
+function updateQuests(){let changed=false;state.daily.quests.forEach(q=>{if(!q.claimed&&questProgress(q)>=q.target){q.claimed=true;state.xp+=q.reward;toast("Квест выполнен: "+q.name+" · +"+q.reward+" XP");changed=true}});if(state.daily.quests.every(q=>q.claimed))unlock("daily-3");return changed}
+function updateDay(){
+const today=localDate(),last=state.lastActiveDate,diff=dayDiff(last,today);
+if(last!==today){if(!last){state.streak=Math.max(1,state.streak||0)}else if(diff===1)state.streak=(state.streak||0)+1;else if(diff>1)state.streak=1;
+if(last&&diff>=3)unlock("return-after-break");
+state.bestStreak=Math.max(state.bestStreak,state.streak);state.lastActiveDate=today;gainInspiration(1);
+if(state.streak>=3)unlock("streak-3");if(state.streak>=7)unlock("streak-7");if(state.streak>=30)unlock("streak-30");
+}}
+function renderRPG(){
+const info=levelInfo(state.xp),p=$("rpgProgress");if(p){$("rpgLevel").textContent="Уровень "+info.level;$("rpgTitle").textContent=info.title;$("rpgFill").style.width=info.pct+"%";$("rpgXPText").textContent="До следующего уровня: "+info.remaining+" XP";$("rpgCurrentXP").textContent=state.xp+" XP"}
+const slots=$("inspirationSlots");if(slots){slots.innerHTML="";for(let i=0;i<5;i++){const dot=document.createElement("i");dot.className="inspiration-slot"+(i<state.inspiration?" filled":"");slots.append(dot)}$("inspirationCount").textContent=state.inspiration+"/5";$("comboValue").textContent=state.combo+" · ×"+(state.combo>=15?"2.5":state.combo>=10?"2":state.combo>=5?"1.5":"1")}
+const qbox=$("questList");if(qbox){qbox.innerHTML="";state.daily.quests.forEach(q=>{const progress=questProgress(q),done=q.claimed;const row=document.createElement("div");row.className="quest-row";row.innerHTML='<div class="quest-top"><div><div class="quest-name">'+escapeHTML(q.name)+'</div><div class="quest-meta">'+escapeHTML(q.desc)+'</div></div><div class="'+(done?"quest-done":"quest-meta")+'">'+(done?"Выполнено":progress+"/"+q.target)+'</div></div><div class="quest-track"><span style="width:'+(progress/q.target*100)+'%"></span></div><div class="quest-meta">Награда: +'+q.reward+' XP</div>';qbox.append(row)})}
+const abox=$("achievementList");if(abox){abox.innerHTML="";ACHIEVEMENTS.forEach(a=>{const date=state.achievements[a[0]],row=document.createElement("div");row.className="achievement-row"+(date?"":" achievement-locked");row.innerHTML='<div class="achievement-top"><div><div class="achievement-name">'+(date?"🏅 ":"🔒 ")+escapeHTML(a[1])+'</div><div class="achievement-meta">'+escapeHTML(a[2])+' · +'+a[3]+' XP</div></div><div class="achievement-meta">'+(date?date:"Не получено")+'</div></div>';abox.append(row)})}
+}
+function mountRPG(){
+const top=$("librarySelect").closest(".topline");
+top.insertAdjacentHTML("beforebegin",'<section class="progress-card" id="rpgProgress"><div class="progress-head"><div><div class="progress-level" id="rpgLevel">Уровень 1</div><div class="progress-title" id="rpgTitle">Прохожий</div></div><strong id="rpgCurrentXP">0 XP</strong></div><div class="progress-track"><div class="progress-fill" id="rpgFill"></div></div><div class="progress-foot"><span id="rpgXPText">До следующего уровня: 50 XP</span><span>Путь героя</span></div></section><div class="rpg-row"><div class="rpg-chip"><small>Вдохновение</small><strong id="inspirationCount">0/5</strong><div class="inspiration-slots" id="inspirationSlots"></div></div><div class="rpg-chip"><small>Сессионное комбо</small><strong id="comboValue">0 · ×1</strong></div></div><div class="rpg-sections"><details class="rpg-section"><summary>Ежедневные квесты</summary><div id="questList"></div></details><details class="rpg-section"><summary>Ачивки · <span id="achievementCount"></span></summary><div id="achievementList"></div></details></div>');
+document.body.insertAdjacentHTML("beforeend",'<div class="toast-stack" id="toastStack" aria-live="polite"></div>');
+}
+function setProgressAndSave(){save();renderSelectors();renderRPG()}
+function startRoll(){
+if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;$("gamePanel").classList.add("rolling");
+const duration=650,start=Date.now();const tick=()=>{setDieNumber(randomInt(20)+1);if(Date.now()-start<duration)setTimeout(tick,55);else{$("gamePanel").classList.remove("rolling");const n=randomInt(20)+1;state.totalRolls++;state.daily.rolls++;if(n===20)gainInspiration(1);if(n===20)unlock("first-nat20");if(n===1)unlock("first-crit-fail");if(state.totalRolls===1)unlock("first-roll");if(n>=15)state.daily.highRolls++;updateQuests();setDieNumber(n);save();renderRPG();renderSelectors();showRollChoice(n)}};tick();
+}
+function showRollChoice(n){
+round={roll:n};answered=false;
+const actions=n>=1&&n<=4?'<div class="action-row"><button class="secondary" id="rerollBtn" '+(state.inspiration<1?'disabled title="Нужно 1 вдохновение"':'')+'>Перебросить · 1 вдохновение</button></div>':"";
+setResult('<h2>'+ (n===20?"Натуральная 20!":n===1?"Натуральная 1":"Выпало "+n)+'</h2><p>Сложность слова: '+levelFor(n)+'</p><p>Можно открыть слово или использовать доступный переброс.</p><div class="action-row"><button class="next" id="revealBtn">Показать слово</button></div>'+actions);
+$("revealBtn").onclick=()=>revealWord(n);
+const rb=$("rerollBtn");if(rb)rb.onclick=()=>{if(state.inspiration<1)return;state.inspiration--;unlock("inspiration-spend");save();renderRPG();$("gamePanel").classList.add("rolling");const started=Date.now();const t=()=>{setDieNumber(randomInt(20)+1);if(Date.now()-started<500)setTimeout(t,50);else{$("gamePanel").classList.remove("rolling");const next=randomInt(20)+1;setDieNumber(next);state.totalRolls++;state.daily.rolls++;if(next===20)gainInspiration(1);if(next>=15)state.daily.highRolls++;updateQuests();save();renderRPG();showRollChoice(next)}};t()};
+}
+function revealWord(n){
+const level=levelFor(n),lib=currentLib(),picked=pickWord(lib,level);
+if(!picked){setResult('<h2>Библиотека пуста</h2><p>Добавьте хотя бы одно слово.</p>');$("rollBtn").disabled=false;return}
+const sides=wordSides(picked.word),others=shuffle(lib.words.filter(w=>w!==picked.word&&wordSides(w).answer!==sides.answer)).slice(0,3).map(w=>wordSides(w).answer),options=shuffle([sides.answer,...others]);
+round={roll:n,level,actual:picked.actual,adjusted:picked.adjusted,word:picked.word,question:sides.question,answer:sides.answer,options};answered=false;
+let critical=n===20?'<span class="pill">Критический успех</span>':n===1?'<span class="pill">Критический провал</span>':"";
+const note=picked.adjusted?'<p>Для уровня '+level+' нет слов — выбрано ближайшее доступное: '+picked.actual+'.</p>':"";
+setResult('<h2>'+(n===20?"Критический успех!":n===1?"Критический провал":"Выпало "+n+" · "+level)+'</h2><p>'+critical+'</p>'+note+'<div class="word">'+escapeHTML(sides.question)+'</div><p>Выберите перевод:</p><div class="answers" id="answers"></div><div class="action-row"><button class="secondary" id="hintBtn" '+(state.inspiration<1?'disabled title="Нужно 1 вдохновение"':'')+'>Подсказка · 1 вдохновение</button></div><div id="feedback"></div>');
+const box=$("answers");options.forEach(option=>{const b=document.createElement("button");b.className="answer";b.textContent=option;b.onclick=()=>answerRPG(option,b);box.append(b)});
+$("hintBtn").onclick=()=>{if(state.inspiration<1||answered)return;state.inspiration--;unlock("inspiration-spend");save();renderRPG();const wrong=[...document.querySelectorAll(".answer")].filter(b=>b.textContent!==round.answer);shuffle(wrong).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add("hint-hidden")});$("hintBtn").disabled=true;$("hintBtn").textContent="Подсказка использована";};
+}
+function answerRPG(choice,button){
+if(answered||!round||!round.word)return;answered=true;const correct=choice===round.answer;const oldLevel=levelInfo(state.xp).level;let earned=0;
+if(correct){
+state.combo++;state.streak=Math.max(1,state.streak);state.bestStreak=Math.max(state.bestStreak,state.streak);state.totalCorrect++;state.daily.correct++;if(round.actual==="B2"||round.actual==="C1")state.daily.advanced++;if(round.actual==="C1"){state.c1Correct++;gainInspiration(1);if(state.c1Correct>=5)unlock("c1-slayer")}
+if(state.active!==BUILTIN_ID){state.otherLangCorrect++;if(state.otherLangCorrect>=10)unlock("other-lang-10")}
+if(!state.learned.includes(round.word.word))state.learned.push(round.word.word);
+const base=round.roll===20?2:round.actual==="C1"?3:1,mult=state.combo>=15?2.5:state.combo>=10?2:state.combo>=5?1.5:1;earned=Math.ceil(base*mult);state.xp+=earned;
+state.daily.comboBest=Math.max(state.daily.comboBest,state.combo);state.daily.perfectRun++;state.daily.perfectBest=Math.max(state.daily.perfectBest,state.daily.perfectRun);
+if(state.combo===5){gainInspiration(1);unlock("combo-5")}if(state.combo===10){unlock("combo-10");unlock("perfect-session")}
+if(state.totalCorrect>=100)unlock("correct-100");
+}else{
+state.combo=0;state.daily.perfectRun=0;state.xp=Math.max(0,state.xp-1);toast("Комбо сброшено");
+}
+if(state.daily.correct>=7){}updateQuests();if(state.totalRolls>=100)unlock("rolls-100");
+if(correct&&!state.learned.includes(round.word.word))state.learned.push(round.word.word);
+state.history.unshift({roll:round.roll,level:round.actual,word:round.question,correct});state.history=state.history.slice(0,10);
+save();renderSelectors();renderRPG();
+document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===round.answer)b.classList.add("correct")});if(!correct)button.classList.add("wrong");
+const feedback=$("feedback");feedback.innerHTML='<div class="feedback '+(correct?"good":"bad")+'"><strong>'+(correct?"Верно!":"Неверно.")+'</strong> Правильный ответ: <b>'+escapeHTML(round.answer)+'</b><br>'+(correct?"+"+earned+" XP · комбо "+state.combo:"−1 XP · Комбо сброшено")+'</div><button class="next" id="nextBtn">Следующий бросок</button>';
+$("nextBtn").onclick=()=>{round=null;setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false;setDieNumber(20)};
+}
+function renderSelectorsRPG(){originalRender();renderRPG()}
+function normalizeLibraryRPG(data){const lib=originalNormalize(data);setTimeout(()=>{unlock("polyglot");save();renderRPG()},0);return lib}
+function init(){
+ensureState();updateDay();mountRPG();
+$("rollBtn").onclick=startRoll;
+normalizeLibrary=normalizeLibraryRPG;
+renderSelectors=renderSelectorsRPG;
+renderRPG();
+const oldCount=Object.keys(state.achievements).length;$("achievementCount").textContent=oldCount+"/"+ACHIEVEMENTS.length;
+save();renderSelectors();
+}
+init();
+})();
+
 </script>
 </body></html>
