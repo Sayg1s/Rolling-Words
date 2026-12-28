@@ -43,6 +43,35 @@ html,body{background:var(--paper);color:var(--ink);transition:background .2s,col
 @media(max-width:430px){.app{width:calc(100% - 20px);padding-top:12px}.panel{padding:14px}.logo{width:48px;height:48px}.brand h1{font-size:27px}.theme-btn{padding:8px 10px;font-size:13px}.select-wrap{gap:7px}.select-wrap label{width:100%}.select-wrap select{width:100%}.stat{min-width:0;padding:7px 8px}.stat strong{font-size:19px}.roll-btn{width:100%}.dice-stage{min-height:190px}}
 @media(prefers-reduced-motion:reduce){.rolling .die{animation:none!important}}
 
+
+:root{--paper:#f0e5d3;--panel:#faf3e7;--ink:#302a21;--green:#46664d;--rust:#a95d42;--brass:#b9914d;--danger:#a34e43;--teal:#65877e;--muted:#817666;--line:#d9c9b2;--shadow:0 12px 30px #35281818;--soft:#e9ddca;--soft2:#f4eadb;--good:#dce7d7;--bad:#f0ddd5;--notice:#eee1c5;--noticeInk:#66502c;--dieMid:#59442d;--dieFace:#48644b}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#171b17;--panel:#222820;--ink:#e9e3d6;--green:#789779;--rust:#bd795d;--brass:#b89a62;--danger:#d98a7d;--teal:#8ba99a;--muted:#aaa18f;--line:#41483c;--shadow:0 14px 34px #0006;--soft:#30372d;--soft2:#292f27;--good:#2b3e2d;--bad:#49302a;--notice:#433a29;--noticeInk:#e4d1a5;--dieMid:#292d24;--dieFace:#536e51}
+html,body{background:var(--paper);color:var(--ink);transition:background .22s,color .22s}
+.panel,.stat,select{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.answer,.library-row{background:var(--soft2);border-color:var(--line);color:var(--ink)}
+.answer.correct{background:var(--good);border-color:var(--green)}.answer.wrong{background:var(--bad);border-color:var(--danger)}
+.feedback{background:var(--soft)}.pill,.secondary{background:var(--soft);color:var(--ink)}
+.danger-btn{background:var(--bad);color:var(--danger)}.notice{background:var(--notice);color:var(--noticeInk)}.notice.error{background:var(--bad);color:var(--danger)}
+.upload{border-radius:13px;padding:12px 17px;font-family:inherit;font-size:15px;line-height:1.35;font-weight:750;letter-spacing:.005em;box-shadow:0 3px 0 #314b38;transition:filter .15s,transform .15s}.upload:hover{filter:brightness(1.07)}.upload:active{transform:translateY(1px)}
+.dice-stage{perspective:900px;perspective-origin:50% 42%;overflow:visible;min-height:250px}
+.die{width:170px;height:170px;display:grid;place-items:center;position:relative;clip-path:none;background:transparent;filter:none;perspective:900px}
+.die:before,.die:after{display:none}
+.die-cube{--cube-size:116px;position:relative;width:var(--cube-size);height:var(--cube-size);transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-32deg);will-change:transform;filter:drop-shadow(0 17px 9px #0006)}
+.cube-face{position:absolute;inset:0;display:grid;place-items:center;border:2px solid #d2b778;border-radius:17px;color:#fff4dc;backface-visibility:hidden;overflow:hidden;box-shadow:inset 0 0 0 5px #ffffff12,inset 0 -12px 18px #0003}
+.cube-face:after{content:"";position:absolute;inset:7px;border:1px solid #fff3;border-radius:11px;pointer-events:none}
+.cube-face span{position:relative;z-index:1;font:700 45px Georgia,serif;text-shadow:0 2px 0 #18251b,0 5px 12px #0008}
+.cube-face.front{background:linear-gradient(145deg,#78916a,#49664b 48%,#304b38);transform:translateZ(58px)}
+.cube-face.back{background:linear-gradient(145deg,#6f7957,#354b36);transform:rotateY(180deg) translateZ(58px)}
+.cube-face.right{background:linear-gradient(145deg,#8b744b,#4b5138);transform:rotateY(90deg) translateZ(58px)}
+.cube-face.left{background:linear-gradient(145deg,#647b5c,#304638);transform:rotateY(-90deg) translateZ(58px)}
+.cube-face.top{background:linear-gradient(145deg,#b99a61,#6e6545);transform:rotateX(90deg) translateZ(58px)}
+.cube-face.bottom{background:linear-gradient(145deg,#4c5d43,#29392f);transform:rotateX(-90deg) translateZ(58px)}
+.rolling .die-cube{animation:cubeTumble 1.05s cubic-bezier(.16,.76,.22,1) both}
+@keyframes cubeTumble{0%{transform:translate3d(0,0,0) rotateX(-22deg) rotateY(-32deg) rotateZ(0) scale(1)}13%{transform:translate3d(-34px,-35px,48px) rotateX(105deg) rotateY(135deg) rotateZ(-48deg) scale(1.13)}29%{transform:translate3d(37px,-13px,65px) rotateX(260deg) rotateY(290deg) rotateZ(42deg) scale(1.18)}46%{transform:translate3d(-28px,-39px,42px) rotateX(430deg) rotateY(475deg) rotateZ(145deg) scale(1.12)}64%{transform:translate3d(31px,-17px,32px) rotateX(590deg) rotateY(640deg) rotateZ(250deg) scale(1.16)}81%{transform:translate3d(-12px,-12px,12px) rotateX(760deg) rotateY(815deg) rotateZ(330deg) scale(1.06)}93%{transform:translate3d(3px,-3px,3px) rotateX(845deg) rotateY(925deg) rotateZ(355deg) scale(1.01)}100%{transform:translate3d(0,0,0) rotateX(878deg) rotateY(1048deg) rotateZ(360deg) scale(1)}}
+@media(max-width:760px){.dice-stage{min-height:225px}.die-cube{--cube-size:108px}}
+@media(max-width:430px){.dice-stage{min-height:210px}.die-cube{--cube-size:102px}.cube-face span{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.rolling .die-cube{animation-duration:1.05s!important}}
+
 </style>
 </head>
 <body>
@@ -59,7 +88,7 @@ html,body{background:var(--paper);color:var(--ink);transition:background .2s,col
 <div class="layout">
 <main class="panel game" id="gamePanel">
 <p class="eyebrow">Проверь удачу и знания</p>
-<div class="dice-stage"><div class="die" id="die" role="img" aria-label="Двадцатигранный кубик"><span id="dieValue">20</span></div></div>
+<div class="dice-stage"><div class="die" id="die" role="img" aria-label="Трёхмерный кубик d20"><div class="die-cube" id="dieCube"><div class="cube-face front"><span id="dieValue">20</span></div><div class="cube-face back"><span>8</span></div><div class="cube-face right"><span>12</span></div><div class="cube-face left"><span>4</span></div><div class="cube-face top"><span>16</span></div><div class="cube-face bottom"><span>2</span></div></div></div></div>
 <button class="roll-btn" id="rollBtn">Бросить d20</button>
 <div class="result" id="result" aria-live="polite"><h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p></div>
 </main>
@@ -94,7 +123,7 @@ const builtin={id:BUILTIN_ID,name:"English → Русский",from:"en",to:"ru"
 const $=id=>document.getElementById(id);
 let storageOK=true, state={xp:0,streak:0,history:[],learned:[],active:BUILTIN_ID}, libraries={[BUILTIN_ID]:builtin};
 let theme="dark";
-function applyTheme(next,persist=true){theme=next==="light"?"light":"dark";document.documentElement.dataset.theme=theme;const dark=theme==="dark";$("themeIcon").textContent=dark?"☀":"☾";$("themeLabel").textContent=dark?"Светлая тема":"Тёмная тема";$("themeBtn").setAttribute("aria-label",dark?"Переключить на светлую тему":"Переключить на тёмную тему");const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?"#151b18":"#f3eee5";if(persist)safeSet("theme",theme)}
+function applyTheme(next,persist=true){theme=next==="light"?"light":"dark";document.documentElement.dataset.theme=theme;const dark=theme==="dark";$("themeIcon").textContent=dark?"☀":"☾";$("themeLabel").textContent=dark?"Светлая тема":"Тёмная тема";$("themeBtn").setAttribute("aria-label",dark?"Переключить на светлую тему":"Переключить на тёмную тему");const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?"#171b17":"#f0e5d3";if(persist)safeSet("theme",theme)}
 function safeGet(k){try{return localStorage.getItem(PREFIX+k)}catch(e){storageOK=false;return null}}
 function safeSet(k,v){try{localStorage.setItem(PREFIX+k,v)}catch(e){storageOK=false}}
 function save(){safeSet("progress",JSON.stringify(state));}
@@ -124,7 +153,7 @@ let round=null,answered=false;
 function setResult(html){$("result").innerHTML=html}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function roll(){
- if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;$("gamePanel").classList.add("rolling");const duration=860,start=Date.now();
+ if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;$("gamePanel").classList.remove("rolling");void $("dieCube").offsetWidth;$("gamePanel").classList.add("rolling");const duration=1050,start=Date.now();
  const tick=()=>{$("dieValue").textContent=String(randomInt(20)+1);if(Date.now()-start<duration){setTimeout(tick,55)}else{finishRoll()}};tick();
 }
 function finishRoll(){
