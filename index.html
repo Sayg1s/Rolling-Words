@@ -352,7 +352,7 @@ state.daily.comboBest=Math.max(state.daily.comboBest,state.combo);state.daily.pe
 if(state.combo===5){gainInspiration(1);unlock("combo-5")}if(state.combo===10){unlock("combo-10");unlock("perfect-session")}
 if(state.totalCorrect>=100)unlock("correct-100");
 }else{
-state.combo=0;state.daily.perfectRun=0;state.xp=Math.max(0,state.xp-1);toast("Комбо сброшено");
+state.combo=0;state.daily.perfectRun=0;const lost=Math.min(1,state.xp);state.xp-=lost;if(lost)toast("−1 XP · Ошибка");else toast("XP не может быть ниже 0");toast("Комбо сброшено");
 }
 if(state.daily.correct>=7){}updateQuests();if(state.totalRolls>=100)unlock("rolls-100");
 if(correct&&!state.learned.includes(round.word.word))state.learned.push(round.word.word);
