@@ -162,7 +162,7 @@ function buildD20(){
  const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
  const dot=(u,v)=>u.reduce((z,n,q)=>z+n*v[q],0);
  faces.forEach((face,index)=>{
-  const [a,b,c]=face.verts, e1=norm(b.map((n,q)=>n-a[q])), e2=cross(face.normal,e1), n=face.normal, p=face.center.map(v=>v*68);
+  const [a,b,c]=face.verts, e1=norm(c.map((n,q)=>n-b[q])), mid=b.map((n,q)=>(n+c[q])/2), e2=norm(mid.map((n,q)=>n-a[q])), n=face.normal, center=face.center.map(v=>v*68), p=center.map((v,q)=>v-e2[q]*(altitude/3));
   const matrix=[e1[0],e1[1],e1[2],0,e2[0],e2[1],e2[2],0,n[0],n[1],n[2],0,p[0],p[1],p[2],1];
   const el=document.createElement("div");el.className="d20-face";el.dataset.face=String(index);el.style.transform="matrix3d("+matrix.map(v=>Number(v.toFixed(6))).join(",")+")";
   const label=document.createElement("span");label.textContent=String(index+1);el.append(label);cube.append(el);
