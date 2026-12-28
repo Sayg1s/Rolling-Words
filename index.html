@@ -22,17 +22,38 @@ details.manage{margin-top:18px}.manage summary{cursor:pointer;font:700 20px Geor
 footer{color:var(--muted);font-size:12px;text-align:center;margin:20px 0 0}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.answers{grid-template-columns:1fr}.dice-stage{min-height:190px}.die{width:130px;height:145px}}
 @media(max-width:390px){.app{width:calc(100% - 20px)}.panel{padding:14px}.stat{min-width:70px}.brand h1{font-size:27px}}
+
+:root{--paper:#f3eee5;--panel:#fffaf2;--ink:#202b25;--green:#356b52;--rust:#b45d3e;--brass:#c69a43;--danger:#a3433d;--teal:#4d8790;--muted:#77766d;--line:#ded5c7;--shadow:0 12px 30px #29251b12;--soft:#eee6d9;--soft2:#f6efe4;--good:#dcebdd;--bad:#f3dfd8;--notice:#f2e7cb;--noticeInk:#62491d;--dieMid:#6c5130;--dieFace:#356b52}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#151b18;--panel:#202924;--ink:#e8eee8;--green:#6da985;--rust:#c87959;--brass:#c5a15b;--danger:#e08a80;--teal:#79aeb4;--muted:#a3aaa1;--line:#39463e;--shadow:0 14px 34px #0005;--soft:#303b34;--soft2:#29342d;--good:#263f31;--bad:#482d2b;--notice:#463d29;--noticeInk:#e8d39b;--dieMid:#293b31;--dieFace:#47775c}
+html,body{background:var(--paper);color:var(--ink);transition:background .2s,color .2s}
+.panel,.stat,select{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.stat small,.brand p,.eyebrow,.result p,.empty,footer,.select-wrap label{color:var(--muted)}
+.answer,.library-row{background:var(--soft2);border-color:var(--line);color:var(--ink)}
+.answer.correct{background:var(--good);border-color:var(--green)}.answer.wrong{background:var(--bad);border-color:var(--danger)}
+.feedback{background:var(--soft)}.pill,.secondary{background:var(--soft);color:var(--ink)}
+.danger-btn{background:var(--bad);color:var(--danger)}.notice{background:var(--notice);color:var(--noticeInk)}.notice.error{background:var(--bad);color:var(--danger)}
+.die{background:var(--brass);filter:drop-shadow(0 13px 7px #0005);transform-style:preserve-3d;will-change:transform}
+.die:before{background:var(--dieMid)}.die:after{background:var(--dieFace)}
+.dice-stage{perspective:850px;perspective-origin:50% 45%;overflow:hidden}
+.rolling .die{animation:dynamicRoll .86s cubic-bezier(.2,.72,.24,1) both}
+@keyframes dynamicRoll{0%{transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0) scale(1)}15%{transform:translate3d(-34px,-28px,35px) rotateX(105deg) rotateY(125deg) rotateZ(-42deg) scale(1.08)}34%{transform:translate3d(38px,-8px,55px) rotateX(245deg) rotateY(260deg) rotateZ(55deg) scale(1.13)}53%{transform:translate3d(-25px,-34px,30px) rotateX(410deg) rotateY(390deg) rotateZ(145deg) scale(1.06)}72%{transform:translate3d(24px,-12px,22px) rotateX(555deg) rotateY(520deg) rotateZ(245deg) scale(1.09)}88%{transform:translate3d(-8px,-5px,8px) rotateX(680deg) rotateY(665deg) rotateZ(330deg) scale(1.02)}100%{transform:translate3d(0,0,0) rotateX(720deg) rotateY(720deg) rotateZ(360deg) scale(1)}}
+.theme-btn{margin-left:auto;background:var(--soft);color:var(--ink);border:1px solid var(--line);padding:9px 13px;white-space:nowrap}
+.app{width:min(1120px,calc(100% - 28px))}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.answers{grid-template-columns:1fr}.topline{align-items:stretch}.select-wrap{width:100%}.select-wrap select{flex:1;min-width:0}.stats{width:100%}.stat{flex:1;text-align:center}}
+@media(max-width:430px){.app{width:calc(100% - 20px);padding-top:12px}.panel{padding:14px}.logo{width:48px;height:48px}.brand h1{font-size:27px}.theme-btn{padding:8px 10px;font-size:13px}.select-wrap{gap:7px}.select-wrap label{width:100%}.select-wrap select{width:100%}.stat{min-width:0;padding:7px 8px}.stat strong{font-size:19px}.roll-btn{width:100%}.dice-stage{min-height:190px}}
+@media(prefers-reduced-motion:reduce){.rolling .die{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Логотип Rolling Words — кубик с буквой R"><path d="M32 3 55 16v31L32 61 9 47V16Z" fill="#D6A43A" stroke="#72502a" stroke-width="2"/><path d="m32 3 0 58M9 16l46 31M55 16 9 47" fill="none" stroke="#72502a" stroke-width="1.5"/><path d="M22 18h13c8 0 12 4 12 10 0 5-3 8-8 9l9 11H37l-8-10h-1v10h-6Zm6 6v9h7c3 0 5-1 5-4s-2-5-5-5Z" fill="#1E2A22"/></svg>
-<div class="brand"><h1>Rolling Words</h1><p>Кубик Слов</p></div>
+<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Логотип Rolling Words — кубик с буквой R"><path d="M32 3 55 16v31L32 61 9 47V16Z" fill="#C69A43" stroke="#244d3b" stroke-width="2"/><path d="M32 3 32 61M9 16 55 47M55 16 9 47" fill="none" stroke="#244d3b" stroke-width="1.5" opacity=".8"/><text x="32" y="39" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="31" font-weight="700" fill="#fffaf2">R</text></svg>
+<div class="brand"><h1>Rolling Words</h1><p>Кубик Слов</p></div><button class="theme-btn" id="themeBtn" type="button"><span id="themeIcon">☀</span> <span id="themeLabel">Светлая тема</span></button>
 </header>
 <div id="storageNotice" class="notice"></div>
 <div class="topline">
-<div class="select-wrap"><label for="librarySelect">Библиотека</label><select id="librarySelect" aria-label="Выбрать библиотеку слов"></select><label for="directionSelect">Направление</label><select id="directionSelect" aria-label="Направление перевода"><option value="forward">Изучаемый → Родной</option><option value="reverse">Родной → Изучаемый</option></select></div>
+<div class="select-wrap"><label for="librarySelect">Библиотека</label><select id="librarySelect" aria-label="Выбрать библиотеку слов"></select></div>
 <div class="stats"><div class="stat"><small>Опыт XP</small><strong id="xp">0</strong></div><div class="stat"><small>Серия</small><strong id="streak">0</strong></div><div class="stat"><small>Изучено</small><strong id="learned">0</strong></div></div>
 </div>
 <div class="layout">
@@ -71,7 +92,9 @@ const builtinWords=[
 ].map(([word,translation,level])=>({word:word.trim(),translation,level}));
 const builtin={id:BUILTIN_ID,name:"English → Русский",from:"en",to:"ru",words:builtinWords};
 const $=id=>document.getElementById(id);
-let storageOK=true, state={xp:0,streak:0,history:[],learned:[],active:BUILTIN_ID,direction:"forward"}, libraries={[BUILTIN_ID]:builtin};
+let storageOK=true, state={xp:0,streak:0,history:[],learned:[],active:BUILTIN_ID}, libraries={[BUILTIN_ID]:builtin};
+let theme="dark";
+function applyTheme(next,persist=true){theme=next==="light"?"light":"dark";document.documentElement.dataset.theme=theme;const dark=theme==="dark";$("themeIcon").textContent=dark?"☀":"☾";$("themeLabel").textContent=dark?"Светлая тема":"Тёмная тема";$("themeBtn").setAttribute("aria-label",dark?"Переключить на светлую тему":"Переключить на тёмную тему");const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?"#151b18":"#f3eee5";if(persist)safeSet("theme",theme)}
 function safeGet(k){try{return localStorage.getItem(PREFIX+k)}catch(e){storageOK=false;return null}}
 function safeSet(k,v){try{localStorage.setItem(PREFIX+k,v)}catch(e){storageOK=false}}
 function save(){safeSet("progress",JSON.stringify(state));}
@@ -86,12 +109,11 @@ function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=randomI
 function levelFor(n){return n===20?"A1":n>=15?"A2":n>=10?"B1":n>=5?"B2":"C1"}
 function pickWord(lib,level){const exact=lib.words.filter(w=>w.level===level);if(exact.length)return{word:exact[randomInt(exact.length)],actual:level,adjusted:false};
  const target=LEVELS.indexOf(level);for(let d=1;d<LEVELS.length;d++){for(const idx of [target-d,target+d])if(idx>=0&&idx<LEVELS.length){const arr=lib.words.filter(w=>w.level===LEVELS[idx]);if(arr.length)return{word:arr[randomInt(arr.length)],actual:LEVELS[idx],adjusted:true}}}return null}
-function directions(lib){const builtinActive=lib.id===BUILTIN_ID;$("directionSelect").options[0].text=builtinActive?"English → Русский":"Изучаемый → Родной";$("directionSelect").options[1].text=builtinActive?"Русский → English":"Родной → Изучаемый"}
 function currentLib(){return libraries[state.active]||builtin}
-function wordSides(w){return state.direction==="forward"?{question:w.word,answer:w.translation}:{question:w.translation,answer:w.word}}
+function wordSides(w){return{question:w.word,answer:w.translation}}
 function renderSelectors(){
  $("librarySelect").innerHTML="";Object.values(libraries).forEach(lib=>{const o=document.createElement("option");o.value=lib.id;o.textContent=lib.name;$("librarySelect").append(o)});
- if(!libraries[state.active])state.active=BUILTIN_ID;$("librarySelect").value=state.active;$("directionSelect").value=state.direction;directions(currentLib());$("directionSelect").value=state.direction;
+ if(!libraries[state.active])state.active=BUILTIN_ID;$("librarySelect").value=state.active;
  $("xp").textContent=state.xp;$("streak").textContent=state.streak;$("learned").textContent=state.learned.length;
  $("libraryList").innerHTML="";Object.values(libraries).forEach(lib=>{const row=document.createElement("div");row.className="library-row";const info=document.createElement("div");const name=document.createElement("strong");name.textContent=lib.name;const meta=document.createElement("small");meta.textContent=lib.words.length+" слов · "+(lib.from||"?")+" → "+(lib.to||"?");info.append(name,meta);row.append(info);if(lib.id!==BUILTIN_ID){const del=document.createElement("button");del.className="danger-btn";del.textContent="Удалить";del.onclick=()=>deleteLibrary(lib.id);row.append(del)}else{const tag=document.createElement("span");tag.className="pill";tag.textContent="Встроенная";row.append(tag)}$("libraryList").append(row)});
  renderHistory();
@@ -102,7 +124,7 @@ let round=null,answered=false;
 function setResult(html){$("result").innerHTML=html}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function roll(){
- if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;$("gamePanel").classList.add("rolling");const duration=650,start=Date.now();
+ if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;$("gamePanel").classList.add("rolling");const duration=860,start=Date.now();
  const tick=()=>{$("dieValue").textContent=String(randomInt(20)+1);if(Date.now()-start<duration){setTimeout(tick,55)}else{finishRoll()}};tick();
 }
 function finishRoll(){
@@ -134,12 +156,12 @@ function normalizeLibrary(data){
  const name=typeof data.name==="string"&&data.name.trim()?data.name.trim():"Моя библиотека";const id="user-"+name.toLowerCase().replace(/[^a-zа-яё0-9]+/gi,"-").replace(/^-|-$/g,"").slice(0,32)+"-"+Math.random().toString(36).slice(2,7);
  return{id,name,from:data.from||"",to:data.to||"",words,warnings};
 }
-$("fileInput").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const raw=await file.text();let data;if(file.name.toLowerCase().endsWith(".csv"))data={name:file.name.replace(/\.csv$/i,""),words:parseCSV(raw)};else data=JSON.parse(raw);const lib=normalizeLibrary(data);libraries[lib.id]=lib;safeSet("library:"+lib.id,JSON.stringify(lib));state.active=lib.id;state.direction="forward";save();renderSelectors();$("importNotice").className="notice";$("importNotice").textContent=`Импортировано: ${lib.words.length} слов.${lib.warnings?" У "+lib.warnings+" слов уровень не распознан — установлен B1.":""}${lib.words.length<4?" В библиотеке меньше 4 слов: будет показано доступное число вариантов.":""}`;round=null;answered=false;setResult('<h2>Библиотека готова!</h2><p>Бросайте кубик, чтобы начать.</p>');$("rollBtn").disabled=false}catch(err){$("importNotice").className="notice error";$("importNotice").textContent="Не удалось загрузить библиотеку: "+err.message}finally{e.target.value=""}});
-function deleteLibrary(id){const lib=libraries[id];if(!lib||id===BUILTIN_ID)return;if(!confirm(`Удалить библиотеку «${lib.name}»?`))return;delete libraries[id];try{localStorage.removeItem(PREFIX+"library:"+id)}catch(e){storageOK=false}if(state.active===id){state.active=BUILTIN_ID;state.direction="forward";round=null;setResult('<h2>Готовы к броску?</h2><p>Выбрана встроенная библиотека.</p>');$("rollBtn").disabled=false}save();renderSelectors()}
+$("fileInput").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const raw=await file.text();let data;if(file.name.toLowerCase().endsWith(".csv"))data={name:file.name.replace(/\.csv$/i,""),words:parseCSV(raw)};else data=JSON.parse(raw);const lib=normalizeLibrary(data);libraries[lib.id]=lib;safeSet("library:"+lib.id,JSON.stringify(lib));state.active=lib.id;save();renderSelectors();$("importNotice").className="notice";$("importNotice").textContent=`Импортировано: ${lib.words.length} слов.${lib.warnings?" У "+lib.warnings+" слов уровень не распознан — установлен B1.":""}${lib.words.length<4?" В библиотеке меньше 4 слов: будет показано доступное число вариантов.":""}`;round=null;answered=false;setResult('<h2>Библиотека готова!</h2><p>Бросайте кубик, чтобы начать.</p>');$("rollBtn").disabled=false}catch(err){$("importNotice").className="notice error";$("importNotice").textContent="Не удалось загрузить библиотеку: "+err.message}finally{e.target.value=""}});
+function deleteLibrary(id){const lib=libraries[id];if(!lib||id===BUILTIN_ID)return;if(!confirm(`Удалить библиотеку «${lib.name}»?`))return;delete libraries[id];try{localStorage.removeItem(PREFIX+"library:"+id)}catch(e){storageOK=false}if(state.active===id){state.active=BUILTIN_ID;round=null;setResult('<h2>Готовы к броску?</h2><p>Выбрана встроенная библиотека.</p>');$("rollBtn").disabled=false}save();renderSelectors()}
 $("exportBtn").onclick=()=>{const lib=currentLib(),data={name:lib.name,from:lib.from,to:lib.to,words:lib.words};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(lib.name.replace(/[^\wа-яё-]+/gi,"-")||"library")+".json";a.click();URL.revokeObjectURL(url)};
-$("librarySelect").onchange=()=>{state.active=$("librarySelect").value;state.direction="forward";round=null;answered=false;save();renderSelectors();setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false};
-$("directionSelect").onchange=()=>{state.direction=$("directionSelect").value;save();round=null;setResult('<h2>Направление изменено</h2><p>Бросайте кубик, чтобы получить слово.</p>');$("rollBtn").disabled=false};
+$("librarySelect").onchange=()=>{state.active=$("librarySelect").value;round=null;answered=false;save();renderSelectors();setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false};
 $("rollBtn").onclick=roll;
-load();renderSelectors();$("rollBtn").disabled=false;
+$("themeBtn").onclick=()=>applyTheme(theme==="dark"?"light":"dark");
+load();applyTheme(safeGet("theme")||"dark",false);renderSelectors();$("rollBtn").disabled=false;
 </script>
 </body></html>
