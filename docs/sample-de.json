@@ -1,0 +1,72 @@
+{
+  "name": "Deutsch → Русский",
+  "from": "de",
+  "to": "ru",
+  "words": [
+    {
+      "word": "Hallo",
+      "translation": "Привет",
+      "level": "A1"
+    },
+    {
+      "word": "Danke",
+      "translation": "Спасибо",
+      "level": "A1"
+    },
+    {
+      "word": "Wasser",
+      "translation": "Вода",
+      "level": "A1"
+    },
+    {
+      "word": "Freund",
+      "translation": "Друг",
+      "level": "A1"
+    },
+    {
+      "word": "Bahnhof",
+      "translation": "Вокзал",
+      "level": "A2"
+    },
+    {
+      "word": "Einkaufen",
+      "translation": "Покупки; делать покупки",
+      "level": "A2"
+    },
+    {
+      "word": "Entscheidung",
+      "translation": "Решение",
+      "level": "B1"
+    },
+    {
+      "word": "Umgebung",
+      "translation": "Окружение; окрестности",
+      "level": "B1"
+    },
+    {
+      "word": "Herausforderung",
+      "translation": "Вызов; сложная задача",
+      "level": "B2"
+    },
+    {
+      "word": "zuverlässig",
+      "translation": "Надёжный",
+      "level": "B2"
+    },
+    {
+      "word": "Verantwortung",
+      "translation": "Ответственность",
+      "level": "B2"
+    },
+    {
+      "word": "Annehmlichkeit",
+      "translation": "Удобство; преимущество",
+      "level": "C1"
+    },
+    {
+      "word": "Widersprüchlichkeit",
+      "translation": "Противоречивость",
+      "level": "C1"
+    }
+  ]
+}

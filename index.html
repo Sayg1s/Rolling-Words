@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2E6B4F">
+<title>Rolling Words — Кубик Слов</title>
+<style>
+:root{--paper:#F4EBDD;--panel:#FFF8EA;--ink:#1E2A22;--green:#2E6B4F;--rust:#B5522F;--brass:#D6A43A;--danger:#8B2E2E;--teal:#3F7C86;--muted:#756e60;--line:#d9cdb8;--shadow:0 12px 30px #35281818}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:750;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.04)}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.app{width:min(1120px,calc(100% - 28px));margin:0 auto;padding:24px 0 48px;position:relative}
+header{display:flex;align-items:center;gap:14px;margin-bottom:20px}.logo{width:58px;height:58px;flex:none}.brand h1{font:700 clamp(27px,5vw,39px)/1.05 Georgia,serif;margin:0}.brand p{margin:4px 0 0;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:800}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.select-wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.select-wrap label{font-size:13px;font-weight:800;color:var(--muted)}select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);max-width:100%}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:8px 13px;min-width:82px}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}.stat strong{font:700 21px Georgia,serif}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:var(--shadow)}
+.game{text-align:center}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:850;margin:0 0 10px}.dice-stage{display:grid;place-items:center;min-height:220px;padding:12px}.die{width:150px;height:166px;display:grid;place-items:center;position:relative;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:var(--brass);filter:drop-shadow(0 10px 5px #4c351b40);transition:transform .2s}.die:before{content:"";position:absolute;inset:8px;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:#72502a}.die:after{content:"";position:absolute;inset:14px;clip-path:polygon(50% 0,88% 18%,100% 58%,74% 94%,26% 94%,0 58%,12% 18%);background:#315c43}.die span{position:relative;z-index:1;color:#fff4d8;font:700 54px Georgia,serif;text-shadow:0 2px 0 #173725}.rolling .die{animation:roll .13s linear infinite alternate}@keyframes roll{from{transform:rotate(-9deg) translateY(-4px)}to{transform:rotate(9deg) translateY(4px)}}
+.roll-btn{background:var(--green);color:#fff8ea;font-size:18px;padding:15px 26px;min-width:min(100%,240px);box-shadow:0 4px 0 #1d4935}.roll-btn:disabled{box-shadow:none}.result{margin:18px auto 0;max-width:560px}.result h2{font:700 25px Georgia,serif;margin:0 0 4px}.result p{margin:4px 0;color:var(--muted)}.word{font:700 clamp(25px,5vw,34px) Georgia,serif;margin:12px 0 18px;overflow-wrap:anywhere}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.answer{background:#f4ead8;border:1px solid var(--line);color:var(--ink);text-align:left;min-height:54px}.answer.correct{background:#dcebdd;border-color:var(--green)}.answer.wrong{background:#f3dfd8;border-color:var(--danger)}.feedback{padding:12px;border-radius:12px;background:#efe5d2;margin:12px 0;text-align:left}.feedback.good{border-left:4px solid var(--green)}.feedback.bad{border-left:4px solid var(--danger)}.next{background:var(--rust);color:white;margin-top:8px}.side h2,.manage h2{font:700 21px Georgia,serif;margin:0 0 14px}.history{list-style:none;padding:0;margin:0}.history li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;font-size:13px}.history li:last-child{border:0}.pill{font-size:11px;font-weight:850;border-radius:20px;padding:3px 7px;background:#e8dfce}.success{color:var(--green)}.failure{color:var(--danger)}.empty{color:var(--muted);font-size:14px}
+details.manage{margin-top:18px}.manage summary{cursor:pointer;font:700 20px Georgia,serif;padding:4px 0 12px}.manage-inner{border-top:1px solid var(--line);padding-top:16px}.manage-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.secondary{background:#e8dfce;color:var(--ink)}.danger-btn{background:#f0dcd5;color:var(--danger)}.upload{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:white}.upload input{position:absolute;width:1px;height:1px;opacity:0}.notice{padding:10px 13px;border-radius:10px;background:#f2e7cb;color:#62491d;margin:12px 0;font-size:13px}.notice.error{background:#f3dfd8;color:var(--danger)}.notice:empty{display:none}.library-list{display:grid;gap:8px}.library-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#f5eddf;border:1px solid var(--line);border-radius:11px}.library-row small{display:block;color:var(--muted)}.library-row button{padding:7px 10px;font-size:12px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:20px 0 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.answers{grid-template-columns:1fr}.dice-stage{min-height:190px}.die{width:130px;height:145px}}
+@media(max-width:390px){.app{width:calc(100% - 20px)}.panel{padding:14px}.stat{min-width:70px}.brand h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Логотип Rolling Words — кубик с буквой R"><path d="M32 3 55 16v31L32 61 9 47V16Z" fill="#D6A43A" stroke="#72502a" stroke-width="2"/><path d="m32 3 0 58M9 16l46 31M55 16 9 47" fill="none" stroke="#72502a" stroke-width="1.5"/><path d="M22 18h13c8 0 12 4 12 10 0 5-3 8-8 9l9 11H37l-8-10h-1v10h-6Zm6 6v9h7c3 0 5-1 5-4s-2-5-5-5Z" fill="#1E2A22"/></svg>
+<div class="brand"><h1>Rolling Words</h1><p>Кубик Слов</p></div>
+</header>
+<div id="storageNotice" class="notice"></div>
+<div class="topline">
+<div class="select-wrap"><label for="librarySelect">Библиотека</label><select id="librarySelect" aria-label="Выбрать библиотеку слов"></select><label for="directionSelect">Направление</label><select id="directionSelect" aria-label="Направление перевода"><option value="forward">Изучаемый → Родной</option><option value="reverse">Родной → Изучаемый</option></select></div>
+<div class="stats"><div class="stat"><small>Опыт XP</small><strong id="xp">0</strong></div><div class="stat"><small>Серия</small><strong id="streak">0</strong></div><div class="stat"><small>Изучено</small><strong id="learned">0</strong></div></div>
+</div>
+<div class="layout">
+<main class="panel game" id="gamePanel">
+<p class="eyebrow">Проверь удачу и знания</p>
+<div class="dice-stage"><div class="die" id="die" role="img" aria-label="Двадцатигранный кубик"><span id="dieValue">20</span></div></div>
+<button class="roll-btn" id="rollBtn">Бросить d20</button>
+<div class="result" id="result" aria-live="polite"><h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p></div>
+</main>
+<aside class="panel side"><h2>Последние броски</h2><ul class="history" id="history"><li class="empty">История появится после первого ответа.</li></ul></aside>
+</div>
+<details class="panel manage">
+<summary>Управление библиотеками</summary>
+<div class="manage-inner">
+<p class="empty">Загружайте собственные словари в JSON или CSV. Они сохраняются только в этом браузере.</p>
+<div class="manage-actions">
+<label class="upload">＋ Загрузить библиотеку<input id="fileInput" type="file" accept=".json,.csv,application/json,text/csv" aria-label="Загрузить файл библиотеки JSON или CSV"></label>
+<button class="secondary" id="exportBtn">Экспортировать текущую библиотеку</button>
+<a href="docs/sample-de.json" download style="align-self:center;color:var(--green);font-weight:700">Пример немецкой библиотеки</a>
+</div>
+<div id="importNotice" class="notice" role="status"></div>
+<h2>Доступные библиотеки</h2><div class="library-list" id="libraryList"></div>
+</div>
+</details>
+<footer>Rolling Words · Бросай кубик. Открывай новые слова.</footer>
+</div>
+<script>
+"use strict";
+const PREFIX="rolling-words:", BUILTIN_ID="builtin-en-ru", LEVELS=["A1","A2","B1","B2","C1"];
+const builtinWords=[
+["hello","привет","A1"],["water","вода","A1"],["house","дом","A1"],["friend","друг","A1"],["morning","утро","A1"],["book","книга","A1"],["small","маленький","A1"],["to eat","есть","A1"],["family","семья","A1"],["today","сегодня","A1"],["beautiful","красивый","A1"],["to go","идти","A1"],
+["although","хотя","A2"],["to borrow","одалживать","A2"],["crowded","переполненный","A2"],["to decide","решать","A2"],["journey","путешествие","A2"],["quietly","тихо","A2"],["to improve","улучшать","A2"],["instead","вместо","A2"],["to repair","ремонтировать","A2"],["careful","осторожный","A2"],["weather","погода","A2"],["to invite","приглашать","A2"],
+["to achieve","достигать","B1"],["behavior","поведение","B1"],["challenge","испытание","B1"],["to complain","жаловаться","B1"],["environment","окружающая среда","B1"],["to expect","ожидать","B1"],["likely","вероятный","B1"],["purpose","цель","B1"],["to reduce","сокращать","B1"],["to suggest","предлагать","B1"],["valuable","ценный","B1"],["to avoid","избегать","B1"],
+["to acknowledge","признавать","B2"],["consequence","последствие","B2"],["to convince","убеждать","B2"],["controversial","спорный","B2"],["to decline","отклонять; снижаться","B2"],["to emerge","появляться","B2"],["eventually","в конечном счёте","B2"],["to hesitate","колебаться","B2"],["inevitable","неизбежный","B2"],["to maintain","поддерживать","B2"],["outcome","результат; исход","B2"],["to undergo","подвергаться","B2"],
+["ambiguous","двусмысленный","C1"],["to anticipate","предвидеть","C1"],["coherent","связный; последовательный","C1"],["to contemplate","обдумывать","C1"],["discrepancy","несоответствие","C1"],["to exacerbate","усугублять","C1"],["feasible","осуществимый","C1"],[" to foster","способствовать развитию","C1"],["inherent","присущий","C1"],["to mitigate","смягчать","C1"],["notwithstanding","несмотря на","C1"],["profound","глубокий; основательный","C1"]
+].map(([word,translation,level])=>({word:word.trim(),translation,level}));
+const builtin={id:BUILTIN_ID,name:"English → Русский",from:"en",to:"ru",words:builtinWords};
+const $=id=>document.getElementById(id);
+let storageOK=true, state={xp:0,streak:0,history:[],learned:[],active:BUILTIN_ID,direction:"forward"}, libraries={[BUILTIN_ID]:builtin};
+function safeGet(k){try{return localStorage.getItem(PREFIX+k)}catch(e){storageOK=false;return null}}
+function safeSet(k,v){try{localStorage.setItem(PREFIX+k,v)}catch(e){storageOK=false}}
+function save(){safeSet("progress",JSON.stringify(state));}
+function load(){
+ try{const s=JSON.parse(safeGet("progress")||"null");if(s&&typeof s==="object")state={...state,...s}}catch(e){}
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PREFIX+"library:")){const lib=JSON.parse(localStorage.getItem(k));if(lib&&Array.isArray(lib.words))libraries[lib.id]=lib}}}catch(e){storageOK=false}
+ // Browsers may deny localStorage entirely (for example, in restricted file contexts).
+ if(!storageOK)$("storageNotice").textContent="Хранилище браузера недоступно: приложение работает, но прогресс и библиотеки не сохраняются.";
+}
+function randomInt(max){const c=globalThis.crypto;if(c&&c.getRandomValues){const a=new Uint32Array(1),limit=Math.floor(0x100000000/max)*max;let n;do{c.getRandomValues(a);n=a[0]}while(n>=limit);return n%max}return Math.floor(Math.random()*max)}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=randomInt(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
+function levelFor(n){return n===20?"A1":n>=15?"A2":n>=10?"B1":n>=5?"B2":"C1"}
+function pickWord(lib,level){const exact=lib.words.filter(w=>w.level===level);if(exact.length)return{word:exact[randomInt(exact.length)],actual:level,adjusted:false};
+ const target=LEVELS.indexOf(level);for(let d=1;d<LEVELS.length;d++){for(const idx of [target-d,target+d])if(idx>=0&&idx<LEVELS.length){const arr=lib.words.filter(w=>w.level===LEVELS[idx]);if(arr.length)return{word:arr[randomInt(arr.length)],actual:LEVELS[idx],adjusted:true}}}return null}
+function directions(lib){const builtinActive=lib.id===BUILTIN_ID;$("directionSelect").options[0].text=builtinActive?"English → Русский":"Изучаемый → Родной";$("directionSelect").options[1].text=builtinActive?"Русский → English":"Родной → Изучаемый"}
+function currentLib(){return libraries[state.active]||builtin}
+function wordSides(w){return state.direction==="forward"?{question:w.word,answer:w.translation}:{question:w.translation,answer:w.word}}
+function renderSelectors(){
+ $("librarySelect").innerHTML="";Object.values(libraries).forEach(lib=>{const o=document.createElement("option");o.value=lib.id;o.textContent=lib.name;$("librarySelect").append(o)});
+ if(!libraries[state.active])state.active=BUILTIN_ID;$("librarySelect").value=state.active;$("directionSelect").value=state.direction;directions(currentLib());$("directionSelect").value=state.direction;
+ $("xp").textContent=state.xp;$("streak").textContent=state.streak;$("learned").textContent=state.learned.length;
+ $("libraryList").innerHTML="";Object.values(libraries).forEach(lib=>{const row=document.createElement("div");row.className="library-row";const info=document.createElement("div");const name=document.createElement("strong");name.textContent=lib.name;const meta=document.createElement("small");meta.textContent=lib.words.length+" слов · "+(lib.from||"?")+" → "+(lib.to||"?");info.append(name,meta);row.append(info);if(lib.id!==BUILTIN_ID){const del=document.createElement("button");del.className="danger-btn";del.textContent="Удалить";del.onclick=()=>deleteLibrary(lib.id);row.append(del)}else{const tag=document.createElement("span");tag.className="pill";tag.textContent="Встроенная";row.append(tag)}$("libraryList").append(row)});
+ renderHistory();
+}
+function renderHistory(){const ul=$("history");ul.innerHTML="";if(!state.history.length){const li=document.createElement("li");li.className="empty";li.textContent="История появится после первого ответа.";ul.append(li);return}
+ state.history.slice(0,10).forEach(h=>{const li=document.createElement("li"),num=document.createElement("strong"),desc=document.createElement("span"),mark=document.createElement("span");num.textContent=h.roll;desc.textContent=h.level+" · "+h.word;mark.textContent=h.correct?"Верно":"Ошибка";mark.className=h.correct?"success":"failure";li.append(num,desc,mark);ul.append(li)})}
+let round=null,answered=false;
+function setResult(html){$("result").innerHTML=html}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function roll(){
+ if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;$("gamePanel").classList.add("rolling");const duration=650,start=Date.now();
+ const tick=()=>{$("dieValue").textContent=String(randomInt(20)+1);if(Date.now()-start<duration){setTimeout(tick,55)}else{finishRoll()}};tick();
+}
+function finishRoll(){
+ $("gamePanel").classList.remove("rolling");const n=randomInt(20)+1,level=levelFor(n),lib=currentLib(),picked=pickWord(lib,level);$("dieValue").textContent=n;
+ if(!picked){setResult('<h2>Библиотека пуста</h2><p>Добавьте хотя бы одно слово, чтобы начать игру.</p>');$("rollBtn").disabled=false;return}
+ const sides=wordSides(picked.word);const others=shuffle(lib.words.filter(w=>w!==picked.word&&wordSides(w).answer!==sides.answer)).slice(0,3).map(w=>wordSides(w).answer);const options=shuffle([sides.answer,...others]);
+ round={roll:n,level,actual:picked.actual,adjusted:picked.adjusted,word:picked.word,question:sides.question,answer:sides.answer,options};answered=false;
+ let critical=n===20?'<span class="pill">Критический успех · +2 XP</span>':n===1?'<span class="pill">Критический провал</span>':"";
+ const note=picked.adjusted?`<p>Для уровня ${level} нет слов — выбрано ближайшее доступное: ${picked.actual}.</p>`:"";
+ setResult(`<h2>${n===20?"Критический успех!":n===1?"Критический провал": "Выпало "+n+" · "+level}</h2><p>${critical}</p>${note}<div class="word">${escapeHTML(sides.question)}</div><p>Выберите перевод:</p><div class="answers" id="answers"></div><div id="feedback"></div>`);
+ const box=$("answers");options.forEach(option=>{const b=document.createElement("button");b.className="answer";b.textContent=option;b.onclick=()=>answer(option,b);box.append(b)});$("rollBtn").disabled=true;
+}
+function answer(choice,button){
+ if(answered||!round)return;answered=true;const correct=choice===round.answer;const xp=correct?(round.roll===20?2:round.level==="C1"?3:1):0;state.xp+=xp;state.streak=correct?state.streak+1:0;
+ if(correct&&!state.learned.includes(round.word.word))state.learned.push(round.word.word);
+ state.history.unshift({roll:round.roll,level:round.actual,word:round.question,correct});state.history=state.history.slice(0,10);save();
+ document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===round.answer)b.classList.add("correct")});if(!correct)button.classList.add("wrong");
+ $("feedback").innerHTML=`<div class="feedback ${correct?"good":"bad"}"><strong>${correct?"Верно!":"Неверно."}</strong> Правильный ответ: <b>${escapeHTML(round.answer)}</b><br>${correct?"+"+xp+" XP. ":"XP не отнимается. "}${round.roll===1?"Критический провал — попробуйте ещё раз.":round.roll===20?"Натуральная 20! Отличный бросок.":"Подсказка: прочитайте слово вслух и попробуйте связать его с короткой фразой."}</div><button class="next" id="nextBtn">Следующий бросок</button>`;
+ $("nextBtn").onclick=()=>{round=null;setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false;$("dieValue").textContent="20";};renderSelectors();
+}
+function parseCSV(text){const first=text.split(/\r?\n/).find(x=>x.trim());if(!first)throw Error("CSV-файл пуст.");const delimiter=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";
+ const rows=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=!quoted;else if(c===delimiter&&!quoted){row.push(cell.trim());cell=""}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell.trim());if(row.some(Boolean))rows.push(row);row=[];cell=""}else cell+=c}row.push(cell.trim());if(row.some(Boolean))rows.push(row);
+ const headers=rows.shift().map(x=>x.toLowerCase());const wi=headers.indexOf("word"),ti=headers.indexOf("translation"),li=headers.indexOf("level");if(wi<0||ti<0)throw Error("В CSV нужны заголовки word и translation (level необязателен).");return rows.map(r=>({word:r[wi]||"",translation:r[ti]||"",level:r[li]||"B1"}))}
+function normalizeLibrary(data){
+ if(!data||typeof data!=="object"||!Array.isArray(data.words))throw Error("Ожидается объект с массивом words.");
+ if(!data.words.length)throw Error("В библиотеке нет слов.");let warnings=0;const seen=new Set(),words=[];
+ for(const raw of data.words){if(!raw||typeof raw.word!=="string"||typeof raw.translation!=="string"||!raw.word.trim()||!raw.translation.trim())continue;let level=String(raw.level||"B1").toUpperCase().trim();if(!LEVELS.includes(level)){level="B1";warnings++}const item={word:raw.word.trim(),translation:raw.translation.trim(),level};const key=[item.word,item.translation,item.level].join("\u0000");if(!seen.has(key)){seen.add(key);words.push(item)}}
+ if(!words.length)throw Error("Не найдено корректных слов: проверьте поля word и translation.");
+ const name=typeof data.name==="string"&&data.name.trim()?data.name.trim():"Моя библиотека";const id="user-"+name.toLowerCase().replace(/[^a-zа-яё0-9]+/gi,"-").replace(/^-|-$/g,"").slice(0,32)+"-"+Math.random().toString(36).slice(2,7);
+ return{id,name,from:data.from||"",to:data.to||"",words,warnings};
+}
+$("fileInput").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const raw=await file.text();let data;if(file.name.toLowerCase().endsWith(".csv"))data={name:file.name.replace(/\.csv$/i,""),words:parseCSV(raw)};else data=JSON.parse(raw);const lib=normalizeLibrary(data);libraries[lib.id]=lib;safeSet("library:"+lib.id,JSON.stringify(lib));state.active=lib.id;state.direction="forward";save();renderSelectors();$("importNotice").className="notice";$("importNotice").textContent=`Импортировано: ${lib.words.length} слов.${lib.warnings?" У "+lib.warnings+" слов уровень не распознан — установлен B1.":""}${lib.words.length<4?" В библиотеке меньше 4 слов: будет показано доступное число вариантов.":""}`;round=null;answered=false;setResult('<h2>Библиотека готова!</h2><p>Бросайте кубик, чтобы начать.</p>');$("rollBtn").disabled=false}catch(err){$("importNotice").className="notice error";$("importNotice").textContent="Не удалось загрузить библиотеку: "+err.message}finally{e.target.value=""}});
+function deleteLibrary(id){const lib=libraries[id];if(!lib||id===BUILTIN_ID)return;if(!confirm(`Удалить библиотеку «${lib.name}»?`))return;delete libraries[id];try{localStorage.removeItem(PREFIX+"library:"+id)}catch(e){storageOK=false}if(state.active===id){state.active=BUILTIN_ID;state.direction="forward";round=null;setResult('<h2>Готовы к броску?</h2><p>Выбрана встроенная библиотека.</p>');$("rollBtn").disabled=false}save();renderSelectors()}
+$("exportBtn").onclick=()=>{const lib=currentLib(),data={name:lib.name,from:lib.from,to:lib.to,words:lib.words};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(lib.name.replace(/[^\wа-яё-]+/gi,"-")||"library")+".json";a.click();URL.revokeObjectURL(url)};
+$("librarySelect").onchange=()=>{state.active=$("librarySelect").value;state.direction="forward";round=null;answered=false;save();renderSelectors();setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false};
+$("directionSelect").onchange=()=>{state.direction=$("directionSelect").value;save();round=null;setResult('<h2>Направление изменено</h2><p>Бросайте кубик, чтобы получить слово.</p>');$("rollBtn").disabled=false};
+$("rollBtn").onclick=roll;
+load();renderSelectors();$("rollBtn").disabled=false;
+</script>
+</body></html>
