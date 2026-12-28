@@ -180,7 +180,7 @@ function renderSelectors(){
  renderHistory();
 }
 function renderHistory(){const ul=$("history");ul.innerHTML="";if(!state.history.length){const li=document.createElement("li");li.className="empty";li.textContent="История появится после первого ответа.";ul.append(li);return}
- state.history.slice(0,10).forEach(h=>{const li=document.createElement("li"),num=document.createElement("strong"),desc=document.createElement("span"),mark=document.createElement("span");num.textContent=h.roll;desc.textContent=h.level+" · "+h.word;mark.textContent=h.correct?"Верно":"Ошибка";mark.className=h.correct?"success":"failure";li.append(num,desc,mark);ul.append(li)})}
+ state.history.slice(0,10).forEach(h=>{const li=document.createElement("li"),num=document.createElement("strong"),desc=document.createElement("span"),mark=document.createElement("span");num.textContent=h.roll;desc.textContent=h.level+" · "+h.word;mark.textContent=(h.correct?"Верно":"Ошибка")+" · "+(Number(h.xpDelta)>0?"+":"")+String(Number(h.xpDelta)||0)+" XP";mark.className=(Number(h.xpDelta)||0)>0?"success":(Number(h.xpDelta)||0)<0?"failure":(h.correct?"success":"failure");li.append(num,desc,mark);ul.append(li)})}
 let round=null,answered=false;
 function setResult(html){$("result").innerHTML=html}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -203,8 +203,8 @@ function answer(choice,button){
  if(correct&&!state.learned.includes(round.word.word))state.learned.push(round.word.word);
  state.history.unshift({roll:round.roll,level:round.actual,word:round.question,correct});state.history=state.history.slice(0,10);save();
  document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===round.answer)b.classList.add("correct")});if(!correct)button.classList.add("wrong");
- $("feedback").innerHTML=`<div class="feedback ${correct?"good":"bad"}"><strong>${correct?"Верно!":"Неверно."}</strong> Правильный ответ: <b>${escapeHTML(round.answer)}</b><br>${correct?"+"+xp+" XP. ":"XP не отнимается. "}${round.roll===1?"Критический провал — попробуйте ещё раз.":round.roll===20?"Натуральная 20! Отличный бросок.":"Подсказка: прочитайте слово вслух и попробуйте связать его с короткой фразой."}</div><button class="next" id="nextBtn">Следующий бросок</button>`;
- $("nextBtn").onclick=()=>{round=null;setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false;setDieNumber(20);};renderSelectors();
+ $("feedback").innerHTML=`<div class="feedback ${correct?"good":"bad"}"><strong>${correct?"Верно!":"Неверно."}</strong> Правильный ответ: <b>${escapeHTML(round.answer)}</b><br>${correct?"+"+xp+" XP. ":"XP не отнимается. "}${round.roll===1?"Критический провал — попробуйте ещё раз.":round.roll===20?"Натуральная 20! Отличный бросок.":""}</div><button class="next" id="nextBtn">Закрыть</button>`;
+ $("rollBtn").disabled=false;$("nextBtn").onclick=()=>{round=null;setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false;setDieNumber(20);};renderSelectors();
 }
 function parseCSV(text){const first=text.split(/\r?\n/).find(x=>x.trim());if(!first)throw Error("CSV-файл пуст.");const delimiter=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";
  const rows=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=!quoted;else if(c===delimiter&&!quoted){row.push(cell.trim());cell=""}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell.trim());if(row.some(Boolean))rows.push(row);row=[];cell=""}else cell+=c}row.push(cell.trim());if(row.some(Boolean))rows.push(row);
@@ -342,12 +342,12 @@ const box=$("answers");options.forEach(option=>{const b=document.createElement("
 $("hintBtn").onclick=()=>{if(state.inspiration<1||answered)return;state.inspiration--;unlock("inspiration-spend");save();renderRPG();const wrong=[...document.querySelectorAll(".answer")].filter(b=>b.textContent!==round.answer);shuffle(wrong).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add("hint-hidden")});$("hintBtn").disabled=true;$("hintBtn").textContent="Подсказка использована";};
 }
 function answerRPG(choice,button){
-if(answered||!round||!round.word)return;answered=true;const correct=choice===round.answer;const oldLevel=levelInfo(state.xp).level;let earned=0;
+if(answered||!round||!round.word)return;answered=true;const correct=choice===round.answer;const oldXP=state.xp;const oldLevel=levelInfo(state.xp).level;let earned=0,mult=1;
 if(correct){
 state.combo++;state.streak=Math.max(1,state.streak);state.bestStreak=Math.max(state.bestStreak,state.streak);state.totalCorrect++;state.daily.correct++;if(round.actual==="B2"||round.actual==="C1")state.daily.advanced++;if(round.actual==="C1"){state.c1Correct++;gainInspiration(1);if(state.c1Correct>=5)unlock("c1-slayer")}
 if(state.active!==BUILTIN_ID){state.otherLangCorrect++;if(state.otherLangCorrect>=10)unlock("other-lang-10")}
 if(!state.learned.includes(round.word.word))state.learned.push(round.word.word);
-const base=round.roll===20?2:round.actual==="C1"?3:1,mult=state.combo>=15?2.5:state.combo>=10?2:state.combo>=5?1.5:1;earned=Math.ceil(base*mult);const beforeXPLevel=levelInfo(state.xp).level;state.xp+=earned;toast("+"+earned+" XP");checkLevelUps(beforeXPLevel);
+const base=round.roll===20?2:round.actual==="C1"?3:1;mult=state.combo>=15?2.5:state.combo>=10?2:state.combo>=5?1.5:1;earned=Math.ceil(base*mult);const beforeXPLevel=levelInfo(state.xp).level;state.xp+=earned;toast("+"+earned+" XP");checkLevelUps(beforeXPLevel);
 state.daily.comboBest=Math.max(state.daily.comboBest,state.combo);state.daily.perfectRun++;state.daily.perfectBest=Math.max(state.daily.perfectBest,state.daily.perfectRun);
 if(state.combo===5){gainInspiration(1);unlock("combo-5")}if(state.combo===10){unlock("combo-10");unlock("perfect-session")}
 if(state.totalCorrect>=100)unlock("correct-100");
@@ -359,7 +359,7 @@ if(correct&&!state.learned.includes(round.word.word))state.learned.push(round.wo
 state.history.unshift({roll:round.roll,level:round.actual,word:round.question,correct});state.history=state.history.slice(0,10);
 save();renderSelectors();renderRPG();
 document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===round.answer)b.classList.add("correct")});if(!correct)button.classList.add("wrong");
-const feedback=$("feedback");feedback.innerHTML='<div class="feedback '+(correct?"good":"bad")+'"><strong>'+(correct?"Верно!":"Неверно.")+'</strong> Правильный ответ: <b>'+escapeHTML(round.answer)+'</b><br>'+(correct?"+"+earned+" XP · комбо "+state.combo:(state.xp===0?"XP: 0 · Комбо сброшено":"−1 XP · Комбо сброшено"))+'</div><button class="next" id="nextBtn">Следующий бросок</button>';
+const feedback=$("feedback");feedback.innerHTML='<div class="feedback '+(correct?"good":"bad")+'"><strong>'+(correct?"Верно!":"Неверно.")+'</strong> Правильный ответ: <b>'+escapeHTML(round.answer)+'</b><br>'+(correct?"+"+earned+" XP · ×"+mult+" · комбо "+state.combo:(state.xp===0?"XP: 0 · Комбо сброшено":"−1 XP · Комбо сброшено"))+'</div><button class="next" id="nextBtn">Следующий бросок</button>';
 $("nextBtn").onclick=()=>{round=null;setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false;setDieNumber(20)};
 }
 function renderSelectorsRPG(){originalRender();renderRPG()}
