@@ -56,38 +56,27 @@ html,body{background:var(--paper);color:var(--ink);transition:background .22s,co
 .die{width:190px;height:190px;display:grid;place-items:center;position:relative;clip-path:none;background:transparent;filter:none;perspective:1050px}
 .die:before{content:"";position:absolute;z-index:0;left:50%;bottom:16px;width:118px;height:27px;border-radius:50%;transform:translateX(-50%) rotateX(68deg);background:radial-gradient(ellipse,#0009 0%,#0005 42%,transparent 73%);filter:blur(6px);opacity:.62}
 .die:after{display:none}
-.die-cube{--die-radius:68px;position:relative;width:190px;height:190px;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-32deg);will-change:transform;filter:drop-shadow(0 10px 6px #0007)}
-.d20-face{position:absolute;left:50%;top:50%;width:94px;height:81.4px;margin-left:-47px;margin-top:-40.7px;transform-style:preserve-3d;backface-visibility:hidden;clip-path:polygon(50% 0,0 100%,100% 100%);display:grid;place-items:center;color:#fff4dc;background:linear-gradient(145deg,#b99a61 0%,#6b8158 28%,#34523c 78%,#243c2e 100%);filter:drop-shadow(0 0 1px #e6ca8b); }
-.d20-face:before{content:"";position:absolute;inset:3px;clip-path:polygon(50% 0,0 100%,100% 100%);background:linear-gradient(145deg,#81956c,#3c5b43 72%);z-index:0}
-.d20-face:after{content:"";position:absolute;inset:8px 7px 7px;clip-path:polygon(50% 0,0 100%,100% 100%);border:0;background:linear-gradient(135deg,#ffffff18,transparent 58%);z-index:1;pointer-events:none}
-.d20-face span{position:relative;z-index:2;margin-top:8px;font:700 23px Georgia,serif;text-shadow:0 2px 0 #18251b,0 4px 9px #0009}
-.rolling .die-cube{animation:weightedD20Roll 2.55s cubic-bezier(.18,.72,.2,1) both}
-.rolling .die:before{animation:dieShadow 2.55s ease-out both}
-@keyframes weightedD20Roll{
-  0%{transform:translate3d(0,0,0) rotateX(-22deg) rotateY(-32deg) rotateZ(0) scale(1)}
-  7%{transform:translate3d(0,8px,0) rotateX(-31deg) rotateY(-40deg) rotateZ(-7deg) scale(.93)}
-  17%{transform:translate3d(-27px,-39px,0) rotateX(112deg) rotateY(124deg) rotateZ(-28deg) scale(1.05)}
-  31%{transform:translate3d(24px,-28px,0) rotateX(276deg) rotateY(263deg) rotateZ(19deg) scale(1.08)}
-  44%{transform:translate3d(16px,-2px,0) rotateX(394deg) rotateY(405deg) rotateZ(9deg) scale(.97)}
-  50%{transform:translate3d(12px,-17px,0) rotateX(433deg) rotateY(448deg) rotateZ(4deg) scale(1.02)}
-  59%{transform:translate3d(4px,0,0) rotateX(491deg) rotateY(520deg) rotateZ(1deg) scale(.985)}
-  70%{transform:translate3d(-10px,-15px,0) rotateX(608deg) rotateY(645deg) rotateZ(-3deg) scale(1.02)}
-  80%{transform:translate3d(-4px,0,0) rotateX(694deg) rotateY(720deg) rotateZ(-1deg) scale(.99)}
-  89%{transform:translate3d(1px,-5px,0) rotateX(707deg) rotateY(715deg) rotateZ(1deg) scale(1.005)}
-  100%{transform:translate3d(0,0,0) rotateX(698deg) rotateY(688deg) rotateZ(0) scale(1)}
+.dice-stage{perspective:1000px;perspective-origin:50% 50%;overflow:visible;min-height:270px;display:grid;place-items:center}
+.die{display:block;width:250px;height:250px;max-width:100%;background:transparent;--poster-color:transparent;--progress-bar-color:var(--brass);--progress-mask:transparent;filter:drop-shadow(0 18px 13px #0006);outline:none}
+.rolling .die{animation:physicalDieBody 2.55s cubic-bezier(.2,.72,.2,1) both}
+@keyframes physicalDieBody{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  7%{transform:translate3d(0,8px,0) scale(.94)}
+  17%{transform:translate3d(-24px,-38px,0) scale(1.05)}
+  31%{transform:translate3d(22px,-28px,0) scale(1.08)}
+  44%{transform:translate3d(14px,-2px,0) scale(.97)}
+  50%{transform:translate3d(11px,-16px,0) scale(1.02)}
+  59%{transform:translate3d(4px,0,0) scale(.985)}
+  70%{transform:translate3d(-9px,-14px,0) scale(1.02)}
+  80%{transform:translate3d(-4px,0,0) scale(.99)}
+  89%{transform:translate3d(1px,-5px,0) scale(1.005)}
+  100%{transform:translate3d(0,0,0) scale(1)}
 }
-@keyframes dieShadow{
-  0%,7%{opacity:.62;transform:translateX(-50%) rotateX(68deg) scale(1)}
-  17%,31%{opacity:.22;transform:translateX(-50%) rotateX(68deg) scale(.58)}
-  44%,50%{opacity:.8;transform:translateX(-50%) rotateX(68deg) scale(1.2)}
-  59%,70%{opacity:.4;transform:translateX(-50%) rotateX(68deg) scale(.86)}
-  80%,100%{opacity:.62;transform:translateX(-50%) rotateX(68deg) scale(1)}
-}
-@media(max-width:760px){.dice-stage{min-height:245px}.die-cube{transform:scale(.94) rotateX(-22deg) rotateY(-32deg)}}
-@media(max-width:430px){.dice-stage{min-height:225px}.die-cube{transform:scale(.84) rotateX(-22deg) rotateY(-32deg)}}
-
+@media(max-width:760px){.dice-stage{min-height:245px}.die{width:230px;height:230px}}
+@media(max-width:430px){.dice-stage{min-height:225px}.die{width:215px;height:215px}}
 
 </style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="app">
@@ -103,7 +92,7 @@ html,body{background:var(--paper);color:var(--ink);transition:background .22s,co
 <div class="layout">
 <main class="panel game" id="gamePanel">
 <p class="eyebrow">Проверь удачу и знания</p>
-<div class="dice-stage"><div class="die" id="die" role="img" aria-label="Объёмный двадцатигранный игровой кубик"><div class="die-cube" id="dieCube" aria-hidden="true"></div></div></div>
+<div class="dice-stage"><model-viewer id="dieModel" class="die" src="https://cdn.mint.gg/owned-artifacts/5520d0e16a3408b8c3b88b1d3d42c5dc8edb1e5f61ff498cc0db92c5fa860973" alt="Реалистичный объёмный двадцатигранный кубик" camera-orbit="35deg 70deg 3.8m" field-of-view="32deg" camera-target="0m 0m 0m" environment-image="neutral" exposure="1.2" shadow-intensity="1.5" shadow-softness="0.9" interaction-prompt="none" disable-zoom disable-pan></model-viewer></div>
 <button class="roll-btn" id="rollBtn">Бросить d20</button>
 <div class="result" id="result" aria-live="polite"><h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p></div>
 </main>
@@ -136,49 +125,21 @@ const builtinWords=[
 ].map(([word,translation,level])=>({word:word.trim(),translation,level}));
 const builtin={id:BUILTIN_ID,name:"English → Русский",from:"en",to:"ru",words:builtinWords};
 const $=id=>document.getElementById(id);
-function buildD20(){
- const phi=(1+Math.sqrt(5))/2, raw=[
- [-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],
- [0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],
- [phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]
- ];
- const vertices=raw.map(v=>{const m=Math.hypot(...v);return v.map(n=>n/m)});
- const dist2=(a,b)=>a.reduce((sum,n,i)=>sum+(n-b[i])**2,0);
- let edge=Infinity;
- for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)edge=Math.min(edge,dist2(vertices[i],vertices[j]));
- const faces=[];
- for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)for(let k=j+1;k<12;k++){
-  if(Math.abs(dist2(vertices[i],vertices[j])-edge)>1e-5||Math.abs(dist2(vertices[i],vertices[k])-edge)>1e-5||Math.abs(dist2(vertices[j],vertices[k])-edge)>1e-5)continue;
-  let a=vertices[i],b=vertices[j],c=vertices[k];
-  const sub=(u,v)=>u.map((n,q)=>n-v[q]),cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],dot=(u,v)=>u.reduce((z,n,q)=>z+n*v[q],0);
-  let normal=cross(sub(b,a),sub(c,a)),center=a.map((n,q)=>(n+b[q]+c[q])/3);
-  if(dot(normal,center)<0){const t=b;b=c;c=t;normal=normal.map(n=>-n)}
-  const len=Math.hypot(...normal);normal=normal.map(n=>n/len);
-  faces.push({verts:[a,b,c],normal,center});
- }
- const cube=$("dieCube");cube.innerHTML="";
- const side=Math.sqrt(edge)*68, altitude=side*Math.sqrt(3)/2;
- const norm=v=>{const m=Math.hypot(...v);return v.map(n=>n/m)};
- const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
- const dot=(u,v)=>u.reduce((z,n,q)=>z+n*v[q],0);
- faces.forEach((face,index)=>{
-  const [a,b,c]=face.verts, e1=norm(c.map((n,q)=>n-b[q])), mid=b.map((n,q)=>(n+c[q])/2), e2=norm(mid.map((n,q)=>n-a[q])), n=face.normal, p=face.center.map(v=>v*68);
-  const matrix=[e1[0],e1[1],e1[2],0,e2[0],e2[1],e2[2],0,n[0],n[1],n[2],0,p[0],p[1],p[2],1];
-  const el=document.createElement("div");el.className="d20-face";el.dataset.face=String(index);el.style.transform="matrix3d("+matrix.map(v=>Number(v.toFixed(6))).join(",")+")";
-  const label=document.createElement("span");label.textContent=String(index+1);el.append(label);cube.append(el);
-  face.el=el;face.label=label;
- });
- // At rest, show the current result on the face most directly facing the viewer.
- const rx=-22*Math.PI/180,ry=-32*Math.PI/180;
- const front=faces.reduce((best,face)=>{const x=face.normal[0],y=face.normal[1],z=face.normal[2];const y1=y*Math.cos(rx)-z*Math.sin(rx),z1=y*Math.sin(rx)+z*Math.cos(rx),z2=-x*Math.sin(ry)+z1*Math.cos(ry);return z2>best.z?{face,z:z2}:best},{face:faces[0],z:-Infinity}).face;
- window.__d20Faces=faces;window.__d20Front=front;
- setDieNumber(20);
+function animateD20Roll(){
+ const model=$("dieModel");if(!model)return;
+ const duration=2550,start=performance.now();
+ const endPitch=720+randomInt(3)*120+24,endYaw=720+randomInt(3)*120+32,endRoll=(randomInt(5)-2)*7;
+ const stops=[[0,-18,-28,0],[.12,95,115,-18],[.28,250,290,24],[.43,385,440,9],[.51,440,520,4],[.62,540,650,-4],[.72,640,760,2],[.82,700,820,0],[1,endPitch,endYaw,endRoll]];
+ const frame=now=>{
+  const t=Math.min(1,(now-start)/duration);let i=1;while(i<stops.length-1&&t>stops[i][0])i++;
+  const a=stops[i-1],b=stops[i],p=(t-a[0])/(b[0]-a[0]),ease=p*p*(3-2*p);
+  const x=a[1]+(b[1]-a[1])*ease,y=a[2]+(b[2]-a[2])*ease,z=a[3]+(b[3]-a[3])*ease;
+  model.orientation=x.toFixed(2)+"deg "+y.toFixed(2)+"deg "+z.toFixed(2)+"deg";
+  if(t<1)requestAnimationFrame(frame);
+ };
+ requestAnimationFrame(frame);
 }
-function setDieNumber(value){
- const faces=window.__d20Faces||[],front=window.__d20Front;if(!front)return;
- let next=1;
- faces.forEach(face=>{if(face===front)face.label.textContent=String(value);else{while(next===value)next++;face.label.textContent=String(next++)}});
-}
+function resetD20(){const model=$("dieModel");if(model)model.orientation="-18deg -28deg 0deg";}
 
 let storageOK=true, state={xp:0,streak:0,history:[],learned:[],active:BUILTIN_ID}, libraries={[BUILTIN_ID]:builtin};
 let theme="dark";
@@ -212,11 +173,11 @@ let round=null,answered=false;
 function setResult(html){$("result").innerHTML=html}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function roll(){
- if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;$("gamePanel").classList.remove("rolling");void $("dieCube").offsetWidth;$("gamePanel").classList.add("rolling");const duration=2550,start=Date.now();
- const tick=()=>{setDieNumber(randomInt(20)+1);if(Date.now()-start<duration){setTimeout(tick,85)}else{finishRoll()}};tick();
+ if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;$("gamePanel").classList.remove("rolling");void $("dieModel").offsetWidth;$("gamePanel").classList.add("rolling");animateD20Roll();const duration=2550,start=Date.now();
+ const tick=()=>{if(Date.now()-start<duration){setTimeout(tick,85)}else{finishRoll()}};tick();
 }
 function finishRoll(){
- $("gamePanel").classList.remove("rolling");const n=randomInt(20)+1,level=levelFor(n),lib=currentLib(),picked=pickWord(lib,level);setDieNumber(n);
+ $("gamePanel").classList.remove("rolling");const n=randomInt(20)+1,level=levelFor(n),lib=currentLib(),picked=pickWord(lib,level);
  if(!picked){setResult('<h2>Библиотека пуста</h2><p>Добавьте хотя бы одно слово, чтобы начать игру.</p>');$("rollBtn").disabled=false;return}
  const sides=wordSides(picked.word);const others=shuffle(lib.words.filter(w=>w!==picked.word&&wordSides(w).answer!==sides.answer)).slice(0,3).map(w=>wordSides(w).answer);const options=shuffle([sides.answer,...others]);
  round={roll:n,level,actual:picked.actual,adjusted:picked.adjusted,word:picked.word,question:sides.question,answer:sides.answer,options};answered=false;
@@ -231,7 +192,7 @@ function answer(choice,button){
  state.history.unshift({roll:round.roll,level:round.actual,word:round.question,correct});state.history=state.history.slice(0,10);save();
  document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===round.answer)b.classList.add("correct")});if(!correct)button.classList.add("wrong");
  $("feedback").innerHTML=`<div class="feedback ${correct?"good":"bad"}"><strong>${correct?"Верно!":"Неверно."}</strong> Правильный ответ: <b>${escapeHTML(round.answer)}</b><br>${correct?"+"+xp+" XP. ":"XP не отнимается. "}${round.roll===1?"Критический провал — попробуйте ещё раз.":round.roll===20?"Натуральная 20! Отличный бросок.":"Подсказка: прочитайте слово вслух и попробуйте связать его с короткой фразой."}</div><button class="next" id="nextBtn">Следующий бросок</button>`;
- $("nextBtn").onclick=()=>{round=null;setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false;setDieNumber(20);};renderSelectors();
+ $("nextBtn").onclick=()=>{round=null;setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false;resetD20();};renderSelectors();
 }
 function parseCSV(text){const first=text.split(/\r?\n/).find(x=>x.trim());if(!first)throw Error("CSV-файл пуст.");const delimiter=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";
  const rows=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=!quoted;else if(c===delimiter&&!quoted){row.push(cell.trim());cell=""}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell.trim());if(row.some(Boolean))rows.push(row);row=[];cell=""}else cell+=c}row.push(cell.trim());if(row.some(Boolean))rows.push(row);
@@ -250,6 +211,6 @@ $("exportBtn").onclick=()=>{const lib=currentLib(),data={name:lib.name,from:lib.
 $("librarySelect").onchange=()=>{state.active=$("librarySelect").value;round=null;answered=false;save();renderSelectors();setResult('<h2>Готовы к броску?</h2><p>Чем выше число, тем легче слово.</p>');$("rollBtn").disabled=false};
 $("rollBtn").onclick=roll;
 $("themeBtn").onclick=()=>applyTheme(theme==="dark"?"light":"dark");
-buildD20();load();applyTheme(safeGet("theme")||"dark",false);renderSelectors();$("rollBtn").disabled=false;
+load();applyTheme(safeGet("theme")||"dark",false);renderSelectors();$("rollBtn").disabled=false;
 </script>
 </body></html>
