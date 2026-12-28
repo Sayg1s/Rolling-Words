@@ -324,13 +324,7 @@ function startRoll(){
 if(round&&!answered)return;answered=false;$("rollBtn").disabled=true;$("gamePanel").classList.add("rolling");
 const duration=650,start=Date.now();const tick=()=>{setDieNumber(randomInt(20)+1);if(Date.now()-start<duration)setTimeout(tick,55);else{$("gamePanel").classList.remove("rolling");const n=randomInt(20)+1;state.totalRolls++;state.daily.rolls++;if(n===20)gainInspiration(1);if(n===20)unlock("first-nat20");if(n===1)unlock("first-crit-fail");if(state.totalRolls===1)unlock("first-roll");if(n>=15)state.daily.highRolls++;updateQuests();setDieNumber(n);save();renderRPG();renderSelectors();showRollChoice(n)}};tick();
 }
-function showRollChoice(n){
-round={roll:n};answered=false;
-const actions=n>=1&&n<=4?'<div class="action-row"><button class="secondary" id="rerollBtn" '+(state.inspiration<1?'disabled title="Нужно 1 вдохновение"':'')+'>Перебросить · 1 вдохновение</button></div>':"";
-setResult('<h2>'+ (n===20?"Натуральная 20!":n===1?"Натуральная 1":"Выпало "+n)+'</h2><p>Сложность слова: '+levelFor(n)+'</p><p>Можно открыть слово или использовать доступный переброс.</p><div class="action-row"><button class="next" id="revealBtn">Показать слово</button></div>'+actions);
-$("revealBtn").onclick=()=>revealWord(n);
-const rb=$("rerollBtn");if(rb)rb.onclick=()=>{if(state.inspiration<1)return;state.inspiration--;unlock("inspiration-spend");save();renderRPG();$("gamePanel").classList.add("rolling");const started=Date.now();const t=()=>{setDieNumber(randomInt(20)+1);if(Date.now()-started<500)setTimeout(t,50);else{$("gamePanel").classList.remove("rolling");const next=randomInt(20)+1;setDieNumber(next);state.totalRolls++;state.daily.rolls++;if(next===20){gainInspiration(1);unlock("first-nat20")}if(next===1)unlock("first-crit-fail");if(state.totalRolls===1)unlock("first-roll");if(next>=15)state.daily.highRolls++;updateQuests();save();renderRPG();showRollChoice(next)}};t()};
-}
+function showRollChoice(n){revealWord(n)}
 function revealWord(n){
 const level=levelFor(n),lib=currentLib(),picked=pickWord(lib,level);
 if(!picked){setResult('<h2>Библиотека пуста</h2><p>Добавьте хотя бы одно слово.</p>');$("rollBtn").disabled=false;return}
@@ -338,9 +332,11 @@ const sides=wordSides(picked.word),others=shuffle(lib.words.filter(w=>w!==picked
 round={roll:n,level,actual:picked.actual,adjusted:picked.adjusted,word:picked.word,question:sides.question,answer:sides.answer,options};answered=false;
 let critical=n===20?'<span class="pill">Критический успех</span>':n===1?'<span class="pill">Критический провал</span>':"";
 const note=picked.adjusted?'<p>Для уровня '+level+' нет слов — выбрано ближайшее доступное: '+picked.actual+'.</p>':"";
-setResult('<h2>'+(n===20?"Критический успех!":n===1?"Критический провал":"Выпало "+n+" · "+level)+'</h2><p>'+critical+'</p>'+note+'<div class="word">'+escapeHTML(sides.question)+'</div><p>Выберите перевод:</p><div class="answers" id="answers"></div><div class="action-row"><button class="secondary" id="hintBtn" '+(state.inspiration<1?'disabled title="Нужно 1 вдохновение"':'')+'>Подсказка · 1 вдохновение</button></div><div id="feedback"></div>');
-const box=$("answers");options.forEach(option=>{const b=document.createElement("button");b.className="answer";b.textContent=option;b.onclick=()=>answerRPG(option,b);box.append(b)});
-$("hintBtn").onclick=()=>{if(state.inspiration<1||answered)return;state.inspiration--;unlock("inspiration-spend");save();renderRPG();const wrong=[...document.querySelectorAll(".answer")].filter(b=>b.textContent!==round.answer);shuffle(wrong).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add("hint-hidden")});$("hintBtn").disabled=true;$("hintBtn").textContent="Подсказка использована";};
+const rerollMarkup=n>=1&&n<=4?'<button class="secondary" id="rerollBtn" '+(state.inspiration<1?'disabled title="Нужно 1 вдохновение"':'')+'>Перебросить · 1 вдохновение</button>':"";
+setResult('<h2>'+(n===20?"Критический успех!":n===1?"Критический провал":"Выпало "+n+" · "+level)+'</h2><p>'+critical+'</p>'+note+'<div class="word">'+escapeHTML(sides.question)+'</div><p>Выберите перевод:</p><div class="answers" id="answers"></div><div class="action-row">'+rerollMarkup+'<button class="secondary" id="hintBtn" '+(state.inspiration<1?'disabled title="Нужно 1 вдохновение"':'')+'>Подсказка · 1 вдохновение</button></div><div id="feedback"></div>');
+const box=$("answers");options.forEach(option=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=option;btn.onclick=()=>answerRPG(option,btn);box.append(btn)});
+const rb=$("rerollBtn");if(rb)rb.onclick=()=>{if(state.inspiration<1||answered)return;state.inspiration--;unlock("inspiration-spend");save();renderRPG();$("gamePanel").classList.add("rolling");const started=Date.now();const tick=()=>{setDieNumber(randomInt(20)+1);if(Date.now()-started<500)setTimeout(tick,50);else{$("gamePanel").classList.remove("rolling");const next=randomInt(20)+1;setDieNumber(next);state.totalRolls++;state.daily.rolls++;if(next===20){gainInspiration(1);unlock("first-nat20")}if(next===1)unlock("first-crit-fail");if(state.totalRolls===1)unlock("first-roll");if(next>=15)state.daily.highRolls++;updateQuests();save();renderRPG();showRollChoice(next)}};tick()};
+$("hintBtn").onclick=()=>{if(state.inspiration<1||answered)return;state.inspiration--;unlock("inspiration-spend");save();renderRPG();const wrong=[...document.querySelectorAll(".answer")].filter(btn=>btn.textContent!==round.answer);shuffle(wrong).slice(0,2).forEach(btn=>{btn.disabled=true;btn.classList.add("hint-hidden")});$("hintBtn").disabled=true;$("hintBtn").textContent="Подсказка использована"};
 }
 function answerRPG(choice,button){
 if(answered||!round||!round.word)return;answered=true;const correct=choice===round.answer;const oldXP=state.xp;const oldLevel=levelInfo(state.xp).level;let earned=0,mult=1;
