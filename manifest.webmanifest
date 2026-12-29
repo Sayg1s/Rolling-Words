@@ -1,0 +1,20 @@
+{
+  "name": "Rolling Words — Кубик Слов",
+  "short_name": "Rolling Words",
+  "description": "Изучение слов через бросок кубика",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#e9dcc6",
+  "theme_color": "#e9dcc6",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
