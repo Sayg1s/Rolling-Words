@@ -166,6 +166,21 @@ button{min-height:44px}
   .panel{border-radius:16px}
   .history li{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}
 }
+
+.support-btn{margin-top:12px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:13px;padding:9px 16px;min-height:40px}
+.support-dialog{width:min(440px,calc(100% - 28px));border:1px solid var(--line);border-radius:22px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 24px 80px #0007}
+.support-dialog::backdrop{background:#101710a8;backdrop-filter:blur(4px)}
+.support-dialog-inner{position:relative;padding:26px;text-align:center}
+.support-close{position:absolute;right:12px;top:12px;width:38px;height:38px;padding:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:25px;line-height:1}
+.support-heart{width:54px;height:54px;margin:0 auto 12px;border-radius:18px;display:grid;place-items:center;background:var(--soft);color:var(--rust);font-size:32px}
+.support-dialog h2{font:700 23px var(--font-display);margin:0 0 8px}
+.support-dialog p{color:var(--muted);font-size:14px;margin:8px 0 14px}
+.support-network{font-size:12px;font-weight:800;color:var(--green);margin:16px 0 8px}
+.support-address{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft2);font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all;color:var(--ink)}
+.support-copy{margin-top:12px;width:100%;background:var(--green);color:#fff;font-size:14px}
+.support-note{font-size:11px!important;margin-bottom:0!important}
+@media(max-width:430px){.support-dialog-inner{padding:23px 18px}.support-address{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -201,7 +216,19 @@ button{min-height:44px}
 <h2>Доступные библиотеки</h2><div class="library-list" id="libraryList"></div>
 </div>
 </details>
-<footer>Rolling Words · Бросай кубик. Открывай новые слова.</footer>
+<footer>Rolling Words · Бросай кубик. Открывай новые слова.<br><button class="support-btn" id="supportBtn" type="button">♡ Поддержать проект</button></footer>
+<dialog class="support-dialog" id="supportDialog" aria-labelledby="supportTitle">
+  <div class="support-dialog-inner">
+    <button class="support-close" id="supportClose" type="button" aria-label="Закрыть">×</button>
+    <div class="support-heart" aria-hidden="true">♡</div>
+    <h2 id="supportTitle">Поддержать Rolling Words</h2>
+    <p>Если приложение оказалось полезным, можешь поддержать его небольшой суммой в сети TON.</p>
+    <div class="support-network">Сеть TON · USDT (TON)</div>
+    <div class="support-address" id="supportAddress">UQAxMjUrM6qQu6dNIUfswpmuWPeT9jVR-JotMuVamURZD2H6</div>
+    <button class="support-copy" id="supportCopy" type="button">Скопировать адрес</button>
+    <p class="support-note" id="supportNote" role="status">Отправляй только TON или USDT в сети TON.</p>
+  </div>
+</dialog>
 </div>
 
 <script>
@@ -418,5 +445,21 @@ init();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 }
+</script>
+<script>
+(() => {
+ const dialog=document.getElementById("supportDialog");
+ const open=document.getElementById("supportBtn");
+ const close=document.getElementById("supportClose");
+ const copy=document.getElementById("supportCopy");
+ const address=document.getElementById("supportAddress").textContent.trim();
+ if(open&&dialog)open.addEventListener("click",()=>dialog.showModal());
+ if(close&&dialog)close.addEventListener("click",()=>dialog.close());
+ if(dialog)dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()});
+ if(copy)copy.addEventListener("click",async()=>{
+   try{await navigator.clipboard.writeText(address);copy.textContent="Адрес скопирован ✓"}
+   catch(e){const range=document.createRange();range.selectNodeContents(document.getElementById("supportAddress"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent="Выдели и скопируй адрес"}
+ });
+})();
 </script>
 </body></html>
